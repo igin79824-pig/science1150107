@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聖功女中 115-1 八年級自然科學互動學習網</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .formula-box {
+      font-family: 'Inter', 'Noto Sans TC', serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+      border-left: 4px solid #0284c7;
+    }
+    .svg-container svg {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      border-radius: 0.75rem;
+      background: #ffffff;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-gradient-to-r from-ocean-900 via-ocean-800 to-teal-800 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- 學校與標題 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center shrink-0 border border-white/20">
+            <svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">臺南市北區聖功女中</span>
+              <span class="text-xs text-sky-200">115學年度第一學期｜翰林版</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-0.5">八年級自然科學互動學習網</h1>
+          </div>
+        </div>
+
+        <!-- 進度條與全局錯題本按鈕 -->
+        <div class="flex items-center gap-3 sm:gap-4 justify-between md:justify-end">
+          <div class="flex-1 md:w-52 bg-ocean-950/50 rounded-xl px-3 py-1.5 border border-white/10">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-sky-200">總精熟進度</span>
+              <span id="global-progress-text" class="font-bold text-emerald-300">0 / 68 題</span>
+            </div>
+            <div class="w-full bg-slate-700/70 rounded-full h-2 overflow-hidden">
+              <div id="global-progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button onclick="openWrongNotebookModal()" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 active:scale-95 text-white font-semibold text-sm shadow-md transition cursor-pointer shrink-0">
+            <span>📋</span>
+            <span>全局錯題本</span>
+            <span id="wrong-count-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-rose-700 bg-white rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 第一層導覽：7大主題選擇卡片 -->
+    <section aria-label="章節導覽">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-ocean-600"></span>
+          第一層：選擇學習主題（共 6 章 + 1 跨科主題）
+        </h2>
+        <span class="text-xs text-slate-400 hidden sm:inline">點擊切換章節，進度自動儲存於瀏覽器</span>
+      </div>
+      <div id="chapter-nav" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- 當前章節標題橫幅 + 第二層分頁導覽 -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <!-- 章節簡介橫幅 -->
+      <div id="chapter-banner" class="bg-gradient-to-r from-ocean-50 via-sky-50 to-mint-50 px-5 sm:px-7 py-5 border-b border-slate-200/80">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+
+      <!-- 第二層導覽：5大功能分頁 -->
+      <div class="bg-slate-50/80 px-3 sm:px-6 pt-3 border-b border-slate-200 overflow-x-auto no-scrollbar">
+        <div id="subtab-nav" class="flex gap-1.5 sm:gap-2 min-w-max" role="tablist">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 第二層內容顯示容器 -->
+      <div id="content-area" class="p-5 sm:p-7 animate-fade">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p>臺南市北區聖功女中 115 學年度第一學期八年級自然科學（翰林版）課程架構設計</p>
+      <p class="text-slate-500">涵蓋第 1–6 章與「地球的生命之光—太陽」跨科統整</p>
+    </div>
+  </footer>
+
+  <!-- 全局錯題本 Modal -->
+  <div id="wrong-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-rose-600 to-rose-700 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📋</span>
+          <div>
+            <h3 class="text-lg font-bold">全局錯題診斷本（依章節與子概念分類）</h3>
+            <p class="text-xs text-rose-100">彙整各單元與子概念答錯題目，提供「⚡ 一句話破題」與「📖 詳細觀念推導」</p>
+          </div>
+        </div>
+        <button onclick="closeWrongNotebookModal()" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="wrong-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-slate-50">
+        <!-- 由 JS 動態填充 -->
+      </div>
+      <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span class="text-xs text-slate-500">提示：點擊「一鍵重練該子概念錯題」可立即回到該節測驗並篩選錯題練習</span>
+        <button onclick="closeWrongNotebookModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition cursor-pointer w-full sm:w-auto">關閉視窗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示訊息 Toast -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2 border border-slate-700">
+    <span id="toast-icon">💡</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 完整課程資料庫（依據聖功女中 115-1 八年級自然科學翰林版課程計畫編製）
+    // 包含第一層 7 大主題、第二層 5 大分頁、第三層 27 個細分子概念題庫
+    // =========================================================================
+    const CURRICULUM_DATA = [
+      {
+        id: "ch1",
+        badge: "第 1 章",
+        shortTitle: "基本測量",
+        fullTitle: "第一章：基本測量（長度、質量、時間與密度）",
+        weeks: "第 1–2 週",
+        sections: "1-1 長度、質量與時間｜1-2 測量與估計｜1-3 體積與密度的測量",
+        summary: "建立科學觀察與定量測量的基礎，認識基本物理量、公制單位、估計值與誤差，並透過實驗探究推導出導出量「密度」。",
+        keyPoints: [
+          {
+            title: "1. 基本物理量與導出量",
+            items: [
+              "<strong>基本物理量</strong>：長度（公尺 m）、質量（公斤 kg）、時間（秒 s）為國際單位制（SI）的基本量。",
+              "<strong>導出量</strong>：由基本量經運算得到，例如面積（m²）、體積（m³ 或 cm³）、密度（g/cm³ 或 kg/m³）。",
+              "<strong>常用尺度與科學記號</strong>：極微尺度如奈米（1 nm = 10⁻⁹ m）；天文尺度如光年（光走一年的距離，屬<strong>長度單位</strong>而非時間）。"
+            ]
+          },
+          {
+            title: "2. 測量結果的表示法與誤差",
+            items: [
+              "<strong>完整測量值 ＝ 準確值 ＋ 一位估計值 ＋ 單位</strong>。",
+              "<strong>估計原則</strong>：估計值必須記到測量工具「最小刻度的下一位」。若剛好對齊刻度，仍須補「0」表示精確度（如最小刻度 0.1 cm，對齊 5 應記為 5.00 cm）。",
+              "<strong>減少誤差的方法</strong>：使用更精密的儀器、正確操作（視線垂直刻度）、<strong>多次測量求平均值</strong>（計算平均前須先剔除明顯錯誤的極端值）。"
+            ]
+          },
+          {
+            title: "3. 質量與體積的測量",
+            items: [
+              "<strong>質量（M）</strong>：物體所含物質的多少，不隨地點（如月球或高山）改變。使用上皿天平前須先「歸零」，稱量藥品須放稱量紙。",
+              "<strong>體積（V）</strong>：規則物體用公式計算；不規則且不溶於水的沉體可用「排水法」（V物 = V總 - V水）；浮體則需綁重物以重物法測定。"
+            ]
+          },
+          {
+            title: "4. 密度（Density）核心公式與特性",
+            formula: "D = M / V ｜ 1 g/cm³ = 1000 kg/m³",
+            items: [
+              "<strong>定義</strong>：單位體積內所含物質的質量（每 1 cm³ 有多少公克）。",
+              "<strong>特性</strong>：同一種純物質在固定溫度與狀態下，密度為定值，與物體大小或形狀無關，可用來鑑別物質純度。",
+              "<strong>浮沉判斷</strong>：物體密度 ＜ 液體密度 → 浮於液面；物體密度 ＞ 液體密度 → 沉入液底。"
+            ]
+          }
+        ],
+        misconceptions: [
+          {
+            wrong: "「質量」和「重量」是一樣的，把物體帶到月球上，天平測出的質量會變成 1/6。",
+            right: "「質量」是物質的含量，在宇宙任何地方都不變；「重量」是重力大小，月球重力為地球 1/6。天平是利用兩盤重力比較質量，因此同一物體在月球上用天平測得的質量不變！",
+            tip: "記憶口訣：質量看含量（到哪都一樣），重量看引力（月球剩六分之一）。"
+          },
+          {
+            wrong: "在 M–V（質量對體積）關係圖中，只要線段在比較上方，密度就一定比較大。",
+            right: "比較密度要看「通過原點直線的斜率（M/V 比值）」！越靠近質量軸（Y 軸）的直線斜率越大、密度越大；若未通過原點，通常是連同容器一起測量的結果。",
+            tip: "記憶口訣：M 在縱軸、V 在橫軸時，線越「陡」密度越大！"
+          }
+        ],
+        svgDiagram: `
+          <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="280" fill="#f8fafc" rx="12"/>
+            <!-- 左圖：M-V 關係圖 -->
+            <g transform="translate(30, 20)">
+              <rect x="0" y="0" width="300" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="150" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(一) 質量(M)與體積(V)關係圖</text>
+              <line x1="50" y1="200" x2="270" y2="200" stroke="#334155" stroke-width="2"/>
+              <line x1="50" y1="200" x2="50" y2="42" stroke="#334155" stroke-width="2"/>
+              <text x="275" y="205" font-size="12" font-weight="bold" fill="#334155">V (cm³)</text>
+              <text x="25" y="45" font-size="12" font-weight="bold" fill="#334155">M (g)</text>
+              <text x="38" y="213" font-size="11" fill="#64748b">0</text>
+              <line x1="50" y1="200" x2="140" y2="55" stroke="#0284c7" stroke-width="3"/>
+              <text x="145" y="60" font-size="12" font-weight="bold" fill="#0284c7">甲（斜率大→密度大）</text>
+              <line x1="50" y1="200" x2="210" y2="95" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,3"/>
+              <text x="215" y="98" font-size="12" font-weight="bold" fill="#059669">水 (D=1)</text>
+              <line x1="50" y1="200" x2="245" y2="155" stroke="#f59e0b" stroke-width="3"/>
+              <text x="175" y="182" font-size="12" font-weight="bold" fill="#d97706">乙（斜率小→密度小）</text>
+              <rect x="65" y="68" width="62" height="22" rx="4" fill="#e0f2fe"/>
+              <text x="96" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">沉於水中</text>
+              <rect x="190" y="122" width="62" height="22" rx="4" fill="#fef3c7"/>
+              <text x="221" y="137" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">浮於水面</text>
+            </g>
+            <!-- 右圖：量筒讀數與直尺估計 -->
+            <g transform="translate(350, 20)">
+              <rect x="0" y="0" width="300" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="150" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(二) 量筒凹液面正確視線</text>
+              <rect x="70" y="55" width="65" height="160" fill="#f1f5f9" stroke="#475569" stroke-width="2" rx="4"/>
+              <path d="M71 120 Q102.5 134 134 120 L134 214 L71 214 Z" fill="#bae6fd"/>
+              <path d="M71 120 Q102.5 134 134 120" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+              <line x1="70" y1="80" x2="90" y2="80" stroke="#334155" stroke-width="1.5"/>
+              <text x="52" y="84" font-size="11" fill="#334155">30</text>
+              <line x1="70" y1="127" x2="95" y2="127" stroke="#059669" stroke-width="2"/>
+              <text x="52" y="131" font-size="11" font-weight="bold" fill="#059669">25</text>
+              <line x1="70" y1="175" x2="90" y2="175" stroke="#334155" stroke-width="1.5"/>
+              <text x="52" y="179" font-size="11" fill="#334155">20</text>
+              <line x1="185" y1="75" x2="112" y2="125" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="190" y="78" font-size="11" font-weight="bold" fill="#ef4444">❌ 俯視(偏大)</text>
+              <line x1="185" y1="127" x2="105" y2="127" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="192" cy="127" r="5" fill="#059669"/>
+              <text x="202" y="131" font-size="12" font-weight="bold" fill="#059669">✅ 平視凹液面最低處</text>
+              <line x1="185" y1="180" x2="112" y2="130" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="190" y="184" font-size="11" font-weight="bold" fill="#ef4444">❌ 仰視(偏小)</text>
+            </g>
+          </svg>
+        `,
+        lifeExamples: [
+          {
+            title: "台南七股鹽田與死海浮力現象",
+            desc: "純水密度為 1.0 g/cm³，當水中溶解大量食鹽成為濃鹽水時，液體密度可達 1.15～1.25 g/cm³。人體平均密度約 1.02 g/cm³，因此在一般泳池會微沉，但在濃鹽水中因「物體密度 ＜ 液體密度」而能輕鬆浮起。"
+          },
+          {
+            title: "黃金首飾純度鑑定（阿基米德皇冠原理）",
+            desc: "純金密度高達 19.3 g/cm³，而銅僅 8.9 g/cm³。若金飾混入銅，雖然外觀相似，但透過天平測質量、排水法測體積，算出的密度就會明顯小於 19.3 g/cm³。"
+          },
+          {
+            title: "冷氣機出風口與暖爐擺放位置",
+            desc: "冷空氣密度較大容易下沉，因此冷氣機裝在房間高處；熱空氣密度較小容易上升，因此電暖器適合放在地面，利用空氣密度差異產生對流。"
+          }
+        ],
+        errorTraps: [
+          {
+            trap: "陷阱一：計算平均值忘記先剔除「明顯異常數據」",
+            detail: "題目給出五次測量結果：12.34 cm、12.36 cm、15.80 cm、12.35 cm、12.33 cm。其中 15.80 cm 誤差過大（人為讀錯），必須先刪除後再取其餘 4 筆平均（12.345 → 四捨五入至估計值位數 12.35 cm）。"
+          },
+          {
+            trap: "陷阱二：含容器總質量未扣除空量筒質量",
+            detail: "液體與量筒總質量 M總 = M液 + M筒 = D液 × V液 + M筒。若直接拿「總質量 ÷ 體積」會算出錯誤密度！必須取兩組數據相減：(M₂ - M₁) ÷ (V₂ - V₁) 才是液體真正密度。"
+          },
+          {
+            trap: "陷阱三：直尺最小刻度判讀倒推錯誤",
+            detail: "測量值最後一位是估計值，倒數第二位才是工具的「最小刻度」。例如紀錄為 2.450 公尺，倒數第二位是 0.01 公尺（即 1 公分），代表這把尺的最小刻度是 1 公分。"
+          }
+        ],
+        subConcepts: [
+          {
+            id: "ch1_s1",
+            title: "1-1 長度、質量與時間",
+            quiz: [
+              {
+                q: "天文學上常以「光年」來表示星體之間的距離，下列關於「1 光年」的物理意義與尺度敘述，何者正確？",
+                options: ["光走一年的時間，屬於時間單位", "光在真空中走一年的距離，屬於長度單位", "地球繞太陽公轉一圈的時間", "約等於 3×10⁸ 公尺"],
+                answer: 1,
+                detail: "光年是指「光在真空中行進一年所走的距離」，約 9.46 × 10¹² 公里，因此光年是「長度單位」，而非時間單位。",
+                simple: "看到「光年」別被「年」騙了，它是光跑一年的距離，屬於「長度單位」！"
+              },
+              {
+                q: "若將地球上的標準法碼與上皿天平一起帶到重力只有地球 1/6 的月球表面進行測量，下列敘述何者正確？",
+                options: ["法碼質量變成原本的 1/6", "法碼重量維持不變", "用天平測同一物體的質量結果與在地球相同", "天平無法在月球上達到水平平衡"],
+                answer: 2,
+                detail: "質量是物體所含物質的量，不隨地點改變；重量則是引力大小，在月球上法碼與待測物的重量同時減為 1/6，兩盤力矩依然相等，故測得的質量與地球相同。",
+                simple: "天平兩邊在月球一起變輕 1/6，就像兩人同時減重相同比例，蹺蹺板依然平衡，質量不變！"
+              },
+              {
+                q: "半導體晶片製程常提到「3 奈米（3 nm）製程」，請問 3 奈米相當於多少公尺？",
+                options: ["3 × 10⁻⁶ 公尺", "3 × 10⁻⁹ 公尺", "3 × 10⁻¹² 公尺", "3 × 10⁻³ 公尺"],
+                answer: 1,
+                detail: "奈米（nanometer, nm）是微觀長度單位，1 nm = 10⁻⁹ m（十億分之一公尺），因此 3 nm = 3 × 10⁻⁹ m。",
+                simple: "「奈（nine）」諧音 9，1 奈米就是 10 的負 9 次方公尺！"
+              }
+            ]
+          },
+          {
+            id: "ch1_s2",
+            title: "1-2 測量與估計",
+            quiz: [
+              {
+                q: "小妍用最小刻度為 0.1 cm 的直尺測量一枝鉛筆長度，發現鉛筆末端剛好對齊 14.5 cm 的刻度線，請問她應該如何正確記錄？",
+                options: ["14.5 cm", "14.50 cm", "14.500 cm", "14 cm"],
+                answer: 1,
+                detail: "測量結果必須包含「準確值＋一位估計值」。直尺最小刻度為 0.1 cm（小數點後第一位），因此估計值須記到小數點後第二位。剛好對齊刻度時應補 0，記為 14.50 cm。",
+                simple: "最小刻度到哪一位，紀錄就要多寫一位；剛好對齊刻度記得補個 0！"
+              },
+              {
+                q: "四位同學測量同一張書桌的寬度，結果分別為：60.12 cm、60.15 cm、68.50 cm、60.11 cm，請問這張書桌寬度的平均值應記為多少？",
+                options: ["62.22 cm", "60.13 cm", "60.127 cm", "60.1 cm"],
+                answer: 1,
+                detail: "68.50 cm 與其他三筆數據差距過大，屬於明顯錯誤數據應先剔除。剩餘三筆平均 = (60.12 + 60.15 + 60.11) / 3 = 60.1266... cm，四捨五入至小數點後第二位為 60.13 cm。",
+                simple: "算平均前先抓出「離群豬隊友」（68.50）刪掉，剩下的平均後保留原來的估計位數！"
+              },
+              {
+                q: "某生紀錄一根木棒的長度為 1.245 公尺，由此紀錄可推知他所使用的直尺最小刻度為何？",
+                options: ["1 公尺", "10 公分（0.1 公尺）", "1 公分（0.01 公尺）", "1 毫米（0.001 公尺）"],
+                answer: 2,
+                detail: "測量結果的最後一位數字「5」為估計值（0.005 m），其前一位數字「4」為準確值的最後一位（0.04 m），代表最小刻度為 0.01 公尺，即 1 公分。",
+                simple: "把最後一位估計值遮掉，剩下的最後一位（0.01 公尺＝1 公分）就是最小刻度！"
+              }
+            ]
+          },
+          {
+            id: "ch1_s3",
+            title: "1-3 體積與密度的測量",
+            quiz: [
+              {
+                q: "同一塊純銅塊（密度 8.9 g/cm³）被切割成體積比為 2：1 的大小兩塊，請問這兩塊銅的密度比為何？",
+                options: ["2：1", "1：2", "1：1", "8.9：1"],
+                answer: 2,
+                detail: "密度是物質的特性，同一種純物質在相同溫度與狀態下，密度為固定值，不會因為被切割變小而改變。因此大小兩塊銅的密度皆為 8.9 g/cm³，比值為 1：1。",
+                simple: "密度是物質的「身分證」，切一半還是同一種物質，密度完全不變（1：1）！"
+              },
+              {
+                q: "在一個盛有 30.0 mL 水的量筒中，輕輕放入一塊質量 45.0 g 的金屬塊，水面上升至 35.0 mL，則此金屬塊的密度為多少 g/cm³？",
+                options: ["1.5 g/cm³", "9.0 g/cm³", "1.29 g/cm³", "0.11 g/cm³"],
+                answer: 1,
+                detail: "金屬塊體積 V = 35.0 - 30.0 = 5.0 mL = 5.0 cm³。根據密度公式 D = M / V = 45.0 g / 5.0 cm³ = 9.0 g/cm³。",
+                simple: "先用排水法算出體積（35 - 30 = 5），再用「質量 ÷ 體積」（45 ÷ 5 = 9）就搞定！"
+              },
+              {
+                q: "利用量筒測量某液體密度，測得「液體 10 cm³ 時，連同量筒總質量為 28 g」；「液體 20 cm³ 時，連同量筒總質量為 36 g」，請問該液體的密度為多少 g/cm³？",
+                options: ["2.8 g/cm³", "1.8 g/cm³", "0.8 g/cm³", "1.0 g/cm³"],
+                answer: 2,
+                detail: "增加 10 cm³ 的液體，總質量增加了 36 - 28 = 8 g（量筒質量已互相抵銷）。因此液體密度 D = ΔM / ΔV = 8 g / 10 cm³ = 0.8 g/cm³（且空量筒重 20 g）。",
+                simple: "直接把兩組數據相減（36-28=8g，20-10=10cm³），8 ÷ 10 = 0.8，輕鬆避開空量筒陷阱！"
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== 第 2 章 ====================
+      {
+        id: "ch2",
+        badge: "第 2 章",
+        shortTitle: "物質的世界",
+        fullTitle: "第二章：物質的世界（三態、溶液濃度與混合物分離）",
+        weeks: "第 3–5 週",
+        sections: "2-1 認識物質｜2-2 溶液與濃度｜2-3 混合物的分離",
+        summary: "從粒子模型理解物質三態與物理/化學變化，學習大氣成分、溶液濃度計算與溶解度，並透過實驗操作分離混合物。",
+        keyPoints: [
+          {
+            title: "1. 物質三態與物理／化學變化",
+            items: [
+              "<strong>粒子模型</strong>：固態（排列緊密、體積形狀固定）、液態（粒子可滑動、體積固定形狀隨容器）、氣態（粒子間距大且自由運動、體積形狀皆不固定）。",
+              "<strong>物理變化</strong>：未產生新物質，僅狀態或外觀改變（如冰融化、糖溶於水、折斷粉筆）。",
+              "<strong>化學變化</strong>：產生新物質，本質改變（如鐵生鏽、木材燃燒、食物腐敗、雙氧水製氧）。"
+            ]
+          },
+          {
+            title: "2. 純物質、混合物與大氣成分",
+            items: [
+              "<strong>純物質</strong>：由單一物質組成，具有固定熔點與沸點（如純水、氧氣、食鹽）。",
+              "<strong>混合物</strong>：由兩種以上純物質混合，無固定熔沸點，可用物理方法分離（如空氣、糖水、食鹽水）。",
+              "<strong>乾燥空氣成分</strong>：氮氣（N₂，約 78%，不助燃可填充食品包裝）、氧氣（O₂，約 21%，具助燃性、難溶於水故用排水集氣法收集）、氬氣（Ar，約 0.9%，惰性氣體）、二氧化碳等。"
+            ]
+          },
+          {
+            title: "3. 溶液、濃度與溶解度",
+            formula: "重量百分濃度 P% = (溶質質量 / 溶液總質量) × 100% ｜ 溶液總質量 = 溶質 + 溶劑",
+            items: [
+              "<strong>ppm（百萬分點）</strong>：1 ppm 代表每 10⁶ 公克溶液中含 1 公克溶質（稀薄水溶液中約等於 1 mg/L）。",
+              "<strong>飽和溶液與溶解度</strong>：定溫下，定量溶劑所能溶解溶質的最大限度。大多數固體溶解度隨溫度升高而增加（氫氧化鈣例外）；氣體溶解度則隨溫度升高而<strong>降低</strong>。"
+            ]
+          },
+          {
+            title: "4. 混合物的物理分離法",
+            items: [
+              "<strong>過濾法</strong>：利用<strong>顆粒大小</strong>不同（如用濾紙分離泥沙與食鹽水，濾紙須緊貼漏斗內壁、漏斗頸靠燒杯壁）。",
+              "<strong>蒸發結晶法</strong>：利用<strong>沸點高低</strong>不同（如加熱食鹽水使水蒸發，留下食鹽晶體）。",
+              "<strong>濾紙色層分析法</strong>：利用色素對濾紙「附著力」與在展開液中「溶解度」的差異，將墨水色素分離。"
+            ]
+          }
+        ],
+        misconceptions: [
+          {
+            wrong: "「把 20 公克的糖加入 100 公克的水中，這杯糖水的重量百分濃度就是 20%。」",
+            right: "濃度公式的分母是「溶液總質量（溶質＋溶劑）」！20g 糖 + 100g 水 = 120g 糖水，因此濃度為 20 ÷ 120 × 100% ≈ 16.7%，並不是 20%。",
+            tip: "記憶口訣：分母是「整杯重量（糖＋水）」，千萬別只除以水重！"
+          },
+          {
+            wrong: "「在飽和食鹽水中再加入更多的食鹽，溶液的濃度會變得更濃。」",
+            right: "飽和溶液已經達到該溫度下的溶解上限！再加入的食鹽只會沉澱在杯底，不會再溶解，因此溶液濃度維持不變（除非改變溫度）。",
+            tip: "記憶口訣：飽和就像吃飽了，再塞食物只是掉在桌上，肚子裡的濃度不會變！"
+          }
+        ],
+        svgDiagram: `
+          <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="280" fill="#f8fafc" rx="12"/>
+            <g transform="translate(25, 20)">
+              <rect x="0" y="0" width="320" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(一) 物質三態粒子排列與吸放熱</text>
+              <rect x="20" y="55" width="75" height="90" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" rx="6"/>
+              <circle cx="38" cy="75" r="7" fill="#0284c7"/><circle cx="57" cy="75" r="7" fill="#0284c7"/><circle cx="76" cy="75" r="7" fill="#0284c7"/>
+              <circle cx="38" cy="95" r="7" fill="#0284c7"/><circle cx="57" cy="95" r="7" fill="#0284c7"/><circle cx="76" cy="95" r="7" fill="#0284c7"/>
+              <circle cx="38" cy="115" r="7" fill="#0284c7"/><circle cx="57" cy="115" r="7" fill="#0284c7"/><circle cx="76" cy="115" r="7" fill="#0284c7"/>
+              <text x="57" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">固態 (緊密規則)</text>
+              <rect x="122" y="55" width="75" height="90" fill="#d1fae5" stroke="#059669" stroke-width="1.5" rx="6"/>
+              <circle cx="138" cy="105" r="7" fill="#059669"/><circle cx="158" cy="100" r="7" fill="#059669"/><circle cx="178" cy="108" r="7" fill="#059669"/>
+              <circle cx="142" cy="126" r="7" fill="#059669"/><circle cx="163" cy="122" r="7" fill="#059669"/><circle cx="182" cy="130" r="7" fill="#059669"/>
+              <text x="160" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">液態 (可滑動)</text>
+              <rect x="225" y="55" width="75" height="90" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" rx="6"/>
+              <circle cx="242" cy="72" r="7" fill="#d97706"/><circle cx="282" cy="85" r="7" fill="#d97706"/><circle cx="250" cy="125" r="7" fill="#d97706"/>
+              <text x="262" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">氣態 (間距極大)</text>
+              <line x1="35" y1="192" x2="285" y2="192" stroke="#ef4444" stroke-width="2.5"/>
+              <polygon points="285,187 295,192 285,197" fill="#ef4444"/>
+              <text x="160" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">吸熱方向（熔化、汽化、昇華）→</text>
+              <line x1="285" y1="216" x2="35" y2="216" stroke="#0284c7" stroke-width="2.5"/>
+              <polygon points="35,211 25,216 35,221" fill="#0284c7"/>
+              <text x="160" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#0284c7">← 放熱方向（凝結、凝固、凝華）</text>
+            </g>
+            <g transform="translate(360, 20)">
+              <rect x="0" y="0" width="295" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="147" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(二) 粗鹽精製三步驟原理</text>
+              <rect x="20" y="45" width="255" height="48" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+              <text x="32" y="66" font-size="12" font-weight="bold" fill="#0369a1">1. 溶解：加水攪拌使食鹽溶於水</text>
+              <text x="32" y="83" font-size="11" fill="#475569">原理：利用食鹽易溶、泥沙難溶於水</text>
+              <rect x="20" y="106" width="255" height="48" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+              <text x="32" y="127" font-size="12" font-weight="bold" fill="#047857">2. 過濾：泥沙留濾紙，食鹽水通過</text>
+              <text x="32" y="144" font-size="11" fill="#475569">原理：利用「顆粒大小」不同分離</text>
+              <rect x="20" y="167" width="255" height="48" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+              <text x="32" y="188" font-size="12" font-weight="bold" fill="#b45309">3. 蒸發結晶：加熱蒸發水得食鹽晶體</text>
+              <text x="32" y="205" font-size="11" fill="#475569">原理：利用「沸點高低」不同（水先沸騰）</text>
+            </g>
+          </svg>
+        `,
+        lifeExamples: [
+          {
+            title: "手搖飲店調配「半糖」與「全糖」珍珠奶茶",
+            desc: "飲料店的糖度標示就是「重量百分濃度」的應用。若一杯 500g 的飲料加入 50g 果糖，濃度為 10%；若冰塊融化增加了水的質量（溶劑變多），整杯飲料的糖分濃度就會變淡。"
+          },
+          {
+            title: "開汽水瓶蓋時冒出大量氣泡",
+            desc: "氣體在液體中的溶解度與「壓力」和「溫度」有關。高壓低溫下可溶解較多二氧化碳；打開瓶蓋壓力驟減，且喝進體內溫度升高，氣體溶解度下降便大量冒出氣泡。"
+          },
+          {
+            title: "手沖咖啡濾紙與滷味中藥包",
+            desc: "咖啡濾紙孔隙極小，能讓溶於水的咖啡風味物質（濾液）通過，並將不溶性的咖啡渣（濾渣）攔截下來，這正是「過濾法」在生活中的經典應用。"
+          }
+        ],
+        errorTraps: [
+          {
+            trap: "陷阱一：看到「冒白煙」就以為是水蒸氣",
+            detail: "水蒸氣是無色透明的氣體，肉眼看不見！開水壺嘴冒出的「白煙」或乾冰周圍的白煙，其實是水蒸氣遇冷「凝結成的小水滴」，屬於液態水。"
+          },
+          {
+            trap: "陷阱二：飽和溶液「降溫析出晶體」後的濃度計算",
+            detail: "當飽和溶液降溫析出晶體時，減少的不只是溶質質量，溶液總質量也會一起減少！計算新濃度時務必查該溫度下的溶解度（例如 20°C 溶解度 36g/100g水，濃度 = 36 ÷ 136 × 100%）。"
+          },
+          {
+            trap: "陷阱三：過濾實驗操作細節錯誤",
+            detail: "過濾時「玻璃棒」應斜靠在三層濾紙處引流，不可戳破單層濾紙；「漏斗頸下端」必須緊靠燒杯內壁，防止濾液濺出並加快過濾速度。"
+          }
+        ],
+        subConcepts: [
+          {
+            id: "ch2_s1",
+            title: "2-1 認識物質",
+            quiz: [
+              {
+                q: "實驗室利用雙氧水（過氧化氫水溶液）與二氧化錳製造氧氣，並採用「排水集氣法」收集氧氣，這主要是利用氧氣的哪項性質？",
+                options: ["氧氣比空氣重", "氧氣具有助燃性", "氧氣難溶於水", "氧氣無色無味"],
+                answer: 2,
+                detail: "凡是「難溶於水（或不易溶於水）」且不與水反應的氣體（如氧氣、氫氣、氮氣），都適合使用排水集氣法收集。",
+                simple: "敢讓氣體穿過水再收集，當然是因為它「不愛溶於水（難溶於水）」！"
+              },
+              {
+                q: "關於「純物質」與「混合物」的比較，下列敘述何者正確？",
+                options: ["純水是由氫和氧組成的，所以純水是混合物", "空氣含有氮氣與氧氣，沒有固定的沸點，屬於混合物", "食鹽水加熱蒸發後會留下食鹽，這是一種化學變化", "所有純物質在常溫常壓下都一定是固態"],
+                answer: 1,
+                detail: "A：純水（H₂O）是單一化合物，屬純物質；C：蒸發結晶僅為狀態改變，屬物理變化；D：水是液態、氧氣是氣態，皆為純物質。",
+                simple: "混合物沒有固定熔沸點，空氣裡好幾種氣體混在一起，標準混合物！"
+              },
+              {
+                q: "下列生活中的現象，哪一項屬於「物理變化」而非化學變化？",
+                options: ["鐵釘在潮濕空氣中生鏽", "蠟燭燃燒產生光和熱", "乾冰在室溫下直接昇華變成二氧化碳氣體", "牛奶放在室溫下發酸腐敗"],
+                answer: 2,
+                detail: "乾冰昇華只是固態二氧化碳變成氣態二氧化碳，分子本質並未改變，屬於物理變化；生鏽、燃燒、腐敗皆產生新物質，為化學變化。",
+                simple: "三態變化（融化、沸騰、昇華）只是排隊隊形變了，物質本身沒變，都是物理變化！"
+              }
+            ]
+          },
+          {
+            id: "ch2_s2",
+            title: "2-2 溶液與濃度",
+            quiz: [
+              {
+                q: "在 25°C 時，將 25 公克的食鹽加入 75 公克的純水中，充分攪拌後完全溶解，請問這杯食鹽水的重量百分濃度為多少？",
+                options: ["33.3%", "25%", "20%", "75%"],
+                answer: 1,
+                detail: "溶液總質量 = 溶質(25 g) + 溶劑(75 g) = 100 g。重量百分濃度 = (25 ÷ 100) × 100% = 25%。",
+                simple: "25 克鹽加 75 克水剛好湊成 100 克整杯水，所以直接就是 25%！"
+              },
+              {
+                q: "已知 20°C 時硝酸鉀的溶解度為 30 g / 100 g 水。若在 20°C 時，將 20 g 硝酸鉀加入 50 g 水中充分攪拌，下列敘述何者正確？",
+                options: ["可完全溶解，形成未飽和溶液", "可完全溶解，剛好形成飽和溶液", "無法完全溶解，杯底會沉澱 5 g 硝酸鉀", "無法完全溶解，杯底會沉澱 10 g 硝酸鉀"],
+                answer: 2,
+                detail: "20°C 時 100 g 水最多溶 30 g，則 50 g 水最多只能溶解 15 g 硝酸鉀。加入 20 g 時，會有 20 - 15 = 5 g 無法溶解而沉澱。",
+                simple: "100 克水吃 30 克，50 克水一半食量只能吃 15 克，多給的 5 克只好沉澱在杯底！"
+              },
+              {
+                q: "某市售礦泉水標示含有鈣離子 40 ppm，請問喝下 500 公克的此礦泉水，共攝取了多少毫克（mg）的鈣離子？",
+                options: ["20 毫克", "40 毫克", "200 毫克", "0.02 毫克"],
+                answer: 0,
+                detail: "40 ppm 代表每 1000 公克（1 公斤）溶液中含有 40 毫克溶質。喝下 500 公克（0.5 公斤）則攝取 40 × 0.5 = 20 毫克。",
+                simple: "稀薄水溶液中 1 ppm 就是每 1 公斤水含 1 毫克；0.5 公斤水就含一半（40 × 0.5 = 20 mg）！"
+              }
+            ]
+          },
+          {
+            id: "ch2_s3",
+            title: "2-3 混合物的分離",
+            quiz: [
+              {
+                q: "進行「粗鹽精製」實驗時，分離泥沙與食鹽水主要利用「顆粒大小」差異，而從食鹽水中取得食鹽晶體主要利用哪種性質差異？",
+                options: ["密度大小", "沸點高低", "顏色深淺", "磁性有無"],
+                answer: 1,
+                detail: "過濾法利用顆粒大小分離；加熱蒸發結晶法則利用「水的沸點（100°C）遠低於食鹽沸點（1413°C）」，水先汽化散逸而留下食鹽晶體。",
+                simple: "煮食鹽水時水先沸騰跑掉、鹽巴留下來，靠的就是「沸點高低」不同！"
+              },
+              {
+                q: "在進行濾紙過濾實驗時，下列哪一項操作步驟是「正確」的？",
+                options: ["將濾紙撕去一角後，直接乾放進漏斗中不需潤濕", "傾倒液體時直接從漏斗正中央快速倒入，不需玻璃棒", "漏斗頸下端應靠在燒杯內壁上，避免濾液飛濺", "用玻璃棒用力攪拌濾紙內的泥沙以加速過濾"],
+                answer: 2,
+                detail: "A：需用蒸餾水潤濕濾紙使其緊貼漏斗內壁；B：需用玻璃棒引流至三層濾紙處；D：攪拌易戳破濾紙。",
+                simple: "漏斗頸靠燒杯壁可以引流防噴濺，玻璃棒只能輕靠三層濾紙處喔！"
+              },
+              {
+                q: "利用「濾紙色層分析法」將彩色筆墨水中的不同色素分離開來，主要是利用色素的哪兩項性質差異？",
+                options: ["熔點與沸點", "密度與磁性", "對濾紙的附著力與在展開液中的溶解度", "顆粒大小與導電性"],
+                answer: 2,
+                detail: "不同色素對濾紙的附著力不同，且在展開液（如水或酒精）中的溶解度不同，溶解度大、附著力小者會隨展開液跑得較快較遠，因而分離。",
+                simple: "跑得快的色素是「愛溶於水（溶解度大）、不愛黏濾紙（附著力小）」！"
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== 第 3 章 ====================
+      {
+        id: "ch3",
+        badge: "第 3 章",
+        shortTitle: "波動與聲音",
+        fullTitle: "第三章：波動與聲音（波的傳播、聲音三要素與超聲波）",
+        weeks: "第 6–8 週",
+        sections: "3-1 波的傳播與特徵｜3-2 聲音的形成｜3-3 多變的聲音｜3-4 聲波的傳播與應用",
+        summary: "認識波傳遞能量而不傳遞介質的特性，掌握週期波公式與影響聲速的因素，並分析聲音三要素及回聲、超聲波的應用。",
+        keyPoints: [
+          {
+            title: "1. 波的分類與週期波特徵",
+            formula: "f = 1 / T （頻率與週期互為倒數）｜ v = f × λ = λ / T （波速＝頻率×波長）",
+            items: [
+              "<strong>波的本質</strong>：波只傳遞「能量」與「波形」，介質只在原處往復振動，<strong>不會隨波前進</strong>。",
+              "<strong>橫波 vs 縱波</strong>：介質振動方向與波前進方向「垂直」為橫波（如繩波、水波、光波）；「平行」為縱波（如聲波、彈簧疏密波）。",
+              "<strong>波動特徵</strong>：<strong>振幅（A）</strong>決定能量大小；<strong>波長（λ）</strong>為相鄰兩波峰（或波谷）距離；<strong>頻率（f）</strong>為每秒振動次數（單位 Hz）。"
+            ]
+          },
+          {
+            title: "2. 聲音的形成與傳播速率",
+            items: [
+              "<strong>發聲條件</strong>：物體必須「快速振動」且需有「介質（固、液、氣體）」傳播，<strong>真空中無法傳聲</strong>。",
+              "<strong>影響聲速的因素（取決於介質）</strong>：固體 ＞ 液體 ＞ 氣體；同一介質中，溫度越高、濕度越大、順風時，聲速越快。空氣中聲速公式：<strong>v = 331 + 0.6 T</strong>（T 為攝氏溫度，15°C 時約 340 m/s）。"
+            ]
+          },
+          {
+            title: "3. 聲音三要素與波形對應",
+            items: [
+              "<strong>響度（大小聲）</strong>：由「振幅」決定，振幅越大響度越大（單位：分貝 dB）。",
+              "<strong>音調（高低音）</strong>：由「頻率」決定，頻率越高音調越高（輕薄短小細緊的物體發聲頻率較高）。",
+              "<strong>音色（音品）</strong>：由「波形」決定，不同樂器或不同人的聲帶構造不同，波形不同故可辨別。"
+            ]
+          },
+          {
+            title: "4. 聲波的反射與超聲波",
+            items: [
+              "<strong>回聲條件</strong>：原聲與反射聲間隔需大於 <strong>0.1 秒</strong>（在 15°C 空氣中，發聲體距障礙物至少需 340 × 0.1 ÷ 2 = <strong>17 公尺</strong>）。",
+              "<strong>超聲波</strong>：頻率高於 <strong>20,000 Hz</strong> 的聲波（人耳聽不見，但蝙蝠、海豚可接收），方向性佳，可用於聲納探測、胎兒產檢、眼鏡超音波清洗。"
+            ]
+          }
+        ],
+        misconceptions: [
+          {
+            wrong: "「在空氣中用力大喊一聲，聲音喊得越大聲（響度越大），聲音傳播的速度就越快。」",
+            right: "「波速只由介質決定」！同一環境的空氣中，大聲喊與小聲說的聲速完全相同（皆約 340 m/s）。大聲喊只是振幅變大（傳得較遠），並不會讓聲音跑得比較快！",
+            tip: "記憶口訣：波速看介質，頻率看波源；大聲只變胖（振幅大），不會跑更快！"
+          },
+          {
+            wrong: "「把吉他的弦調緊，彈奏時發出的聲音就會變得比較大聲。」",
+            right: "把弦拉緊、變短或變細，會讓弦振動得更快（頻率變高），因此改變的是「音調變高」，而不是響度變大！要變大聲必須更大力撥弦（增加振幅）。",
+            tip: "記憶口訣：緊細短高（音調高），用力撥才大聲（振幅大）！"
+          }
+        ],
+        svgDiagram: `
+          <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="280" fill="#f8fafc" rx="12"/>
+            <g transform="translate(20, 20)">
+              <rect x="0" y="0" width="320" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(一) 週期波波形構造圖</text>
+              <line x1="25" y1="130" x2="295" y2="130" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <text x="295" y="124" text-anchor="end" font-size="10" fill="#64748b">平衡位置</text>
+              <path d="M 35 130 Q 65 65, 95 130 T 155 130 T 215 130 T 275 130" fill="none" stroke="#0284c7" stroke-width="3"/>
+              <circle cx="65" cy="97.5" r="4" fill="#ef4444"/>
+              <text x="65" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">波峰</text>
+              <circle cx="185" cy="97.5" r="4" fill="#ef4444"/>
+              <text x="185" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">波峰</text>
+              <circle cx="125" cy="162.5" r="4" fill="#0284c7"/>
+              <text x="125" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#0284c7">波谷</text>
+              <line x1="65" y1="62" x2="185" y2="62" stroke="#059669" stroke-width="2"/>
+              <line x1="65" y1="56" x2="65" y2="68" stroke="#059669" stroke-width="2"/>
+              <line x1="185" y1="56" x2="185" y2="68" stroke="#059669" stroke-width="2"/>
+              <text x="125" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">波長 (λ)</text>
+              <line x1="245" y1="130" x2="245" y2="162.5" stroke="#d97706" stroke-width="2"/>
+              <text x="252" y="150" font-size="11" font-weight="bold" fill="#d97706">振幅(A)</text>
+              <text x="160" y="215" text-anchor="middle" font-size="11" fill="#475569">※ 注意：波峰到波谷的垂直距離為「2倍振幅」</text>
+            </g>
+            <g transform="translate(355, 20)">
+              <rect x="0" y="0" width="305" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="152" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(二) 示波器波形與聲音三要素</text>
+              <line x1="20" y1="65" x2="170" y2="65" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M 25 65 Q 40 42, 55 65 T 85 65 T 115 65 T 145 65" fill="none" stroke="#64748b" stroke-width="2"/>
+              <text x="180" y="69" font-size="11" font-weight="bold" fill="#475569">基準音 (f₀, A₀)</text>
+              <line x1="20" y1="125" x2="170" y2="125" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M 25 125 Q 40 82, 55 125 T 85 125 T 115 125 T 145 125" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+              <text x="180" y="123" font-size="11" font-weight="bold" fill="#ef4444">響度變大 (大聲)</text>
+              <text x="180" y="138" font-size="10" fill="#64748b">振幅變大、頻率不變</text>
+              <line x1="20" y1="188" x2="170" y2="188" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M 25 188 Q 32.5 165, 40 188 T 55 188 T 70 188 T 85 188 T 100 188 T 115 188 T 130 188 T 145 188" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+              <text x="180" y="185" font-size="11" font-weight="bold" fill="#0284c7">音調變高 (高音)</text>
+              <text x="180" y="200" font-size="10" fill="#64748b">波更密集(頻率變大)</text>
+            </g>
+          </svg>
+        `,
+        lifeExamples: [
+          {
+            title: "漁船魚群探測器與醫院胎兒超音波檢查",
+            desc: "利用超聲波遇到不同介質界面會發生反射的原理，儀器發射超聲波並計算接收回波的時間差，就能精準繪製海底地形、魚群位置或子宮內胎兒的影像。"
+          },
+          {
+            title: "音樂廳牆面設計吸音板與凹凸不平造型",
+            desc: "音樂廳若牆面過於光滑，聲波會產生強烈回聲干擾演奏。因此牆面常安裝多孔吸音材料或設計成不規則凹凸面，讓聲波發生漫反射並吸收多餘能量。"
+          },
+          {
+            title: "先看到閃電，過幾秒才聽到雷聲",
+            desc: "閃電與雷聲其實是同時發生的，但光速（約 3×10⁸ m/s）遠快於空氣中的聲速（約 340 m/s），因此光幾乎瞬間到達眼睛，聲音則需花數秒才能傳到耳朵。"
+          }
+        ],
+        errorTraps: [
+          {
+            trap: "陷阱一：誤把「波峰到波谷的垂直距離」當成振幅",
+            detail: "振幅是「平衡位置到波峰」的距離。若題目說波峰與波谷的垂直高度差為 10 cm，則該波的振幅只有一半（5 cm）！"
+          },
+          {
+            trap: "陷阱二：計算水深或山壁距離忘記「除以 2」",
+            detail: "聲納發射超聲波到接收回聲所花的時間 t，是聲波「去＋回」兩趟的總時間！因此距離 d = (v × t) ÷ 2，忘記除以 2 是段考最常見粗心。"
+          },
+          {
+            trap: "陷阱三：誤以為「超聲波」在空氣中跑得比人耳聽得見的聲音快",
+            detail: "超聲波只是頻率大於 20,000 Hz 的聲波，只要在相同的介質（如 15°C 空氣）中，超聲波與可聽見聲波的波速完全相同（皆為 340 m/s），只是波長比較短。"
+          }
+        ],
+        subConcepts: [
+          {
+            id: "ch3_s1",
+            title: "3-1 波的傳播與特徵",
+            quiz: [
+              {
+                q: "某連續週期波在 2 秒內產生了 10 個全波，且相鄰兩波峰之間的距離為 15 公分，請問此週期波的波速為多少 cm/s？",
+                options: ["30 cm/s", "75 cm/s", "150 cm/s", "3 cm/s"],
+                answer: 1,
+                detail: "頻率 f = 10 個全波 ÷ 2 秒 = 5 Hz；相鄰兩波峰距離即波長 λ = 15 cm。根據波速公式 v = f × λ = 5 Hz × 15 cm = 75 cm/s。",
+                simple: "先算每秒幾個波（10 ÷ 2 = 5 Hz），再乘以波長 15 cm（5 × 15 = 75）！"
+              },
+              {
+                q: "在平靜的水池中央丟入一顆小石頭，產生一圈圈向外擴散的水波，此時浮在水面上一片樹葉的運動情形為何？",
+                options: ["隨著水波一起漂向池邊", "在原處上下振動，不會隨波前進", "向水池中央移動", "完全靜止不動"],
+                answer: 1,
+                detail: "波只傳遞「能量」與「波形」，介質（水與水面樹葉）只在原處往復振動，並不會隨波前進。",
+                simple: "波浪只送能量不送水，樹葉就像看台上的觀眾玩波浪舞，只在原地站起坐下！"
+              }
+            ]
+          },
+          {
+            id: "ch3_s2",
+            title: "3-2 聲音的形成",
+            quiz: [
+              {
+                q: "在某次雷雨中，小華看到閃電後經過 5 秒才聽到雷聲。已知當時氣溫為 15°C（空氣中聲速為 340 m/s），則閃電發生處距離小華約多遠？",
+                options: ["850 公尺", "1700 公尺", "3400 公尺", "68 公尺"],
+                answer: 1,
+                detail: "閃電與雷聲並非「來回反射」，而是單趟從雲層傳到小華所在位置，因此距離 d = v × t = 340 m/s × 5 s = 1700 公尺（不需除以 2）。",
+                simple: "雷聲是直接從天上傳過來「單趟」，不是回聲，所以直接 340 × 5 = 1700 公尺！"
+              },
+              {
+                q: "電影《星際大戰》中太空船在宇宙真空中爆炸發出巨大聲響，從自然科學角度判斷，此情節違反了哪一項聲學原理？",
+                options: ["真空中光速太慢", "聲音需要介質才能傳播，真空中無法傳聲", "太空船振動頻率太低", "宇宙溫度太低導致聲速變快"],
+                answer: 1,
+                detail: "聲波屬於力學波，必須依賴固體、液體或氣體等介質才能傳播，太空為真空狀態，無法傳遞聲音。",
+                simple: "沒有空氣（介質）就沒有聲音，太空人面對面大喊也聽不到！"
+              }
+            ]
+          },
+          {
+            id: "ch3_s3",
+            title: "3-3 多變的聲音",
+            quiz: [
+              {
+                q: "關於「響度、音調、音色」聲音三要素的敘述，下列何者正確？",
+                options: ["敲擊大鼓越用力，發出的聲音音調越高", "男低音與女高音合唱同一首歌，女高音的聲速比男低音快", "即使閉上眼睛也能分辨出小提琴與鋼琴的聲音，是因為兩者音色不同", "頻率為 25,000 Hz 的聲波響度太大，所以人耳聽不到"],
+                answer: 2,
+                detail: "A：敲越用力是振幅變大，響度變大；B：同一環境聲速相同；D：25,000 Hz 屬超聲波，是頻率超出人耳聽覺範圍（20~20,000 Hz），與響度無關。",
+                simple: "不同樂器波形不同導致「音色」不同，讓我們閉眼也能聽出是鋼琴還是小提琴！"
+              },
+              {
+                q: "用嘴唇對著裝有不同水量的玻璃瓶口吹氣，當瓶內「水量越多」時，吹出的聲音音調會如何變化？",
+                options: ["音調越高，因為瓶內空氣柱變短、振動頻率變高", "音調越低，因為水變多振動變慢", "音調不變，只有響度變大", "音調不變，只有音色改變"],
+                answer: 0,
+                detail: "對瓶口「吹氣」時，發聲振動的主體是「瓶內的空氣柱」。水量越多，剩餘空氣柱越短，振動頻率越高，音調就越高！（若改用筷子敲擊瓶身，則是水與瓶身振動，水越多音調越低）。",
+                simple: "「吹」瓶口是空氣柱在叫（水多→空氣短→音調高）；「敲」瓶子是水在叫（水多→音調低）！"
+              }
+            ]
+          },
+          {
+            id: "ch3_s4",
+            title: "3-4 聲波的傳播與應用",
+            quiz: [
+              {
+                q: "漁船利用聲納向海底垂直發射超聲波，經過 0.6 秒後接收到由海底反射回來的回波。已知海水中聲速為 1500 m/s，則此處海底深度為多少公尺？",
+                options: ["900 公尺", "450 公尺", "2500 公尺", "1800 公尺"],
+                answer: 1,
+                detail: "0.6 秒是超聲波來回兩趟的時間，單趟時間為 0.3 秒。海底深度 d = 1500 m/s × (0.6 ÷ 2) s = 450 公尺。",
+                simple: "聲納是「去又回」兩趟，時間記得先砍半（0.3 秒），1500 × 0.3 = 450 公尺！"
+              },
+              {
+                q: "在教室裡說話通常聽不到明顯的回聲，但在空曠的大禮堂或山谷中卻容易聽到回聲，最主要的原因為何？",
+                options: ["教室裡的聲速比山谷快", "教室的牆壁距離太近，原聲與回聲時間差小於 0.1 秒", "教室裡的空氣不會反射聲波", "山谷中的聲音頻率比較高"],
+                answer: 1,
+                detail: "人耳要分辨原聲與回聲，兩者間隔需大於 0.1 秒（障礙物距離大於 17 公尺）。一般教室長寬不到 17 公尺，回聲與原聲重疊在一起故不易分辨。",
+                simple: "教室太小（不到 17 公尺），回聲跑太快跟原聲撞在一起，耳朵分不出來！"
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== 第 4 章 ====================
+      {
+        id: "ch4",
+        badge: "第 4 章",
+        shortTitle: "光、影像與顏色",
+        fullTitle: "第四章：光、影像與顏色（直進、反射、折射、透鏡與色散）",
+        weeks: "第 9–13 週",
+        sections: "4-1 光的傳播｜4-2 光的反射與面鏡成像｜4-3 光的折射｜4-4 透鏡成像｜4-5 色散與顏色",
+        summary: "從光的直進性與針孔成像出發，理解面鏡反射與透鏡折射的成像規律，並探究太陽光色散與物體色彩呈現的原理。",
+        keyPoints: [
+          {
+            title: "1. 光的直進性與光速",
+            items: [
+              "<strong>直進性證據</strong>：影子的形成、日食與月食、<strong>針孔成像</strong>（成像性質：<strong>上下顛倒、左右相反的實像</strong>，大小隨物距與屏距比例改變）。",
+              "<strong>光速比較</strong>：真空（3×10⁸ m/s）≈ 空氣 ＞ 水 ＞ 玻璃（光不需要介質即可傳播，且介質越密光速越慢）。"
+            ]
+          },
+          {
+            title: "2. 光的反射定律與面鏡成像",
+            items: [
+              "<strong>反射定律</strong>：入射線、反射線、法線在同一平面；<strong>入射角 ＝ 反射角</strong>（兩者皆為光線與「法線」的夾角）。無論鏡面光滑或粗糙（漫反射），每條光線皆遵守反射定律。",
+              "<strong>平面鏡成像</strong>：<strong>正立、左右相反、大小相等的虛像</strong>，且物距 ＝ 像距。",
+              "<strong>凹凸面鏡</strong>：凹面鏡可<strong>會聚光線</strong>（手電筒反光罩、汽車頭燈、太陽能集熱器）；凸面鏡可<strong>發散光線、擴大視野</strong>（路口轉彎鏡、汽車後視鏡，恆成正立縮小虛像）。"
+            ]
+          },
+          {
+            title: "3. 光的折射與透鏡成像",
+            items: [
+              "<strong>折射規律</strong>：光斜向進入不同介質時因「光速改變」而偏折。原則：<strong>光速快的一側，與法線夾角較大</strong>（空氣角 ＞ 水中角）。垂直入射（入射角 0°）則不偏折。",
+              "<strong>凸透鏡（會聚透鏡）成像口訣</strong>：物在 2F 外 → 倒立縮小實像；物在 2F 上 → 倒立等大實像；物在 F～2F 間 → 倒立放大實像（投影機）；物在 F 上 → 不成像；物在 F 內 → 正立放大虛像（放大鏡）。",
+              "<strong>凹透鏡（發散透鏡）</strong>：無論物體在何處，恆成<strong>正立縮小虛像</strong>（用於矯正近視眼）。"
+            ]
+          },
+          {
+            title: "4. 色散與物體的顏色",
+            items: [
+              "<strong>色散現象</strong>：白光通過三稜鏡因各色光折射率不同而分散成紅、橙、黃、綠、藍、靛、紫（紅光偏折最小、速度最快；紫光偏折最大、速度最慢）。",
+              "<strong>光的三原色</strong>：<strong>紅（R）、綠（G）、藍（B）</strong>，三色等量混合呈白光。",
+              "<strong>物體顏色</strong>：不透明物體的顏色由其「反射」的色光決定（紅蘋果反射紅光、吸收其他色光；白色物體反射所有色光；黑色吸收所有色光）。"
+            ]
+          }
+        ],
+        misconceptions: [
+          {
+            wrong: "「把平面鏡遮住一半，鏡子裡看到的全身像就會只剩下一半（上半身或下半身）。」",
+            right: "鏡子遮住一半，物體發出的光線依然可以射向未被遮住的另一半鏡面並反射進入眼睛！因此依然能看到「完整的全身像」，只是因為反射光量減半，影像會變得比較暗而已！",
+            tip: "記憶口訣：遮一半鏡子，像還是完整一隻，只是亮度變暗！"
+          },
+          {
+            wrong: "「從岸上看水裡的魚，魚實際的位置比眼睛看到的還要淺。」",
+            right: "魚身反射的光從水中射入空氣時，折射線偏離法線。人眼沿著折射線直線往回看，會以為魚在較高處（視深 ＜ 實深），所以魚的「實際位置比看到的還要深」！（插魚要往看到的下方插）",
+            tip: "記憶口訣：岸上看水魚變淺（實際較深）；水裡看岸鳥變高（實際較低）！"
+          }
+        ],
+        svgDiagram: `
+          <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="280" fill="#f8fafc" rx="12"/>
+            <g transform="translate(20, 20)">
+              <rect x="0" y="0" width="310" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="155" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(一) 光的折射規律（空氣 → 水）</text>
+              <rect x="20" y="125" width="270" height="95" fill="#e0f2fe" rx="4"/>
+              <line x1="20" y1="125" x2="290" y2="125" stroke="#0284c7" stroke-width="2"/>
+              <text x="30" y="115" font-size="11" font-weight="bold" fill="#475569">空氣 (光速快 → 角大)</text>
+              <text x="30" y="142" font-size="11" font-weight="bold" fill="#0369a1">水 (光速慢 → 角小)</text>
+              <line x1="155" y1="45" x2="155" y2="210" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <text x="162" y="55" font-size="10" fill="#64748b">法線</text>
+              <line x1="80" y1="55" x2="155" y2="125" stroke="#ef4444" stroke-width="2.5"/>
+              <polygon points="118,90 108,87 114,80" fill="#ef4444"/>
+              <text x="65" y="75" font-size="11" font-weight="bold" fill="#ef4444">入射線</text>
+              <line x1="155" y1="125" x2="230" y2="55" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
+              <text x="232" y="75" font-size="10" fill="#d97706">部分反射</text>
+              <line x1="155" y1="125" x2="195" y2="205" stroke="#059669" stroke-width="2.5"/>
+              <polygon points="175,165 167,158 175,154" fill="#059669"/>
+              <text x="200" y="195" font-size="11" font-weight="bold" fill="#059669">折射線(偏向法線)</text>
+            </g>
+            <g transform="translate(345, 20)">
+              <rect x="0" y="0" width="315" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="157" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(二) 凸透鏡成像位置與性質總覽</text>
+              <line x1="15" y1="130" x2="300" y2="130" stroke="#64748b" stroke-width="1.5"/>
+              <ellipse cx="220" cy="130" rx="8" ry="65" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="80" cy="130" r="3.5" fill="#0f172a"/><text x="80" y="146" text-anchor="middle" font-size="11" font-weight="bold">2F</text>
+              <circle cx="150" cy="130" r="3.5" fill="#0f172a"/><text x="150" y="146" text-anchor="middle" font-size="11" font-weight="bold">F</text>
+              <circle cx="290" cy="130" r="3.5" fill="#0f172a"/><text x="290" y="146" text-anchor="middle" font-size="11" font-weight="bold">F'</text>
+              <rect x="18" y="45" width="58" height="42" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+              <text x="47" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">2F 外</text>
+              <text x="47" y="77" text-anchor="middle" font-size="10" fill="#0284c7">倒縮實像</text>
+              <rect x="85" y="45" width="60" height="42" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+              <text x="115" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">F ~ 2F</text>
+              <text x="115" y="77" text-anchor="middle" font-size="10" fill="#0284c7">倒放實像</text>
+              <rect x="153" y="45" width="56" height="42" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+              <text x="181" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">F 內</text>
+              <text x="181" y="77" text-anchor="middle" font-size="10" font-weight="bold" fill="#059669">正放虛像</text>
+              <text x="157" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">※ 實像皆上下左右顛倒（可投影在紙屏）</text>
+              <text x="157" y="200" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">※ 虛像皆正立（不可投影，需透過鏡子看）</text>
+            </g>
+          </svg>
+        `,
+        lifeExamples: [
+          {
+            title: "山路轉彎處的「凸面鏡」與牙醫檢查用的「凹面鏡」",
+            desc: "凸面鏡能將光線發散，把更大範圍的景物縮成正立虛像，讓駕駛看到轉彎死角；牙醫使用小凹面鏡則能會聚光線照亮牙齒並形成放大虛像，方便檢查。"
+          },
+          {
+            title: "近視眼鏡（凹透鏡）與老花眼鏡（凸透鏡）",
+            desc: "近視眼因水晶體焦距過短，成像在視網膜前方，需配戴「凹透鏡」先將光線略為發散，使影像後移準確落在視網膜上；老花眼或遠視則配戴「凸透鏡」幫助會聚光線。"
+          },
+          {
+            title: "舞台燈光下的服裝變色魔術",
+            desc: "白衣藍裙在白光下呈現白與藍；若改用「紅光」照射，白衣反射紅光變成紅色，藍裙會吸收紅光而呈現「黑色」！"
+          }
+        ],
+        errorTraps: [
+          {
+            trap: "陷阱一：入射角算成「光線與鏡面的夾角」",
+            detail: "入射角與反射角都是光線與「法線（垂直鏡面的虛線）」的夾角！若題目說入射線與鏡面夾 30°，則入射角是 90° - 30° = 60°，反射角也是 60°。"
+          },
+          {
+            trap: "陷阱二：人靠近或遠離平面鏡時，以為像的大小會改變",
+            detail: "平面鏡成像永遠「與原物等大」！人靠近鏡子覺得像變大，純粹是因為眼睛「視角變大」的錯覺，實際像的高度完全沒變。"
+          },
+          {
+            trap: "陷阱三：透鏡成「實像」時，物體越靠近焦點 F，像反而越大",
+            detail: "在凸透鏡焦點外側（成實像區），遵循「物近像遠像變大」規律！物體從遠處移向 F 時，實像會不斷放大且遠離透鏡；一旦進入 F 內則變成正立放大虛像。"
+          }
+        ],
+        subConcepts: [
+          {
+            id: "ch4_s1",
+            title: "4-1 光的傳播",
+            quiz: [
+              {
+                q: "在紙箱前端刺一個小針孔，後方貼上半透明描圖紙進行「針孔成像」實驗，觀察點燃的蠟燭燭火，紙屏上看到的像具有何種性質？",
+                options: ["正立虛像", "上下顛倒、左右相反的實像", "上下顛倒、左右不變的實像", "正立放大的實像"],
+                answer: 1,
+                detail: "由於光沿直線前進，燭火頂端的光線通過針孔射向紙屏下方、左端光線射向右方，因此形成上下顛倒、左右相反的「實像」。",
+                simple: "針孔成像就是光走直線交叉過去，所以一定是「上下顛倒、左右相反的實像」！"
+              },
+              {
+                q: "比較光在「真空、空氣、純水、玻璃」四種環境中的傳播速率大小，下列排列何者正確？",
+                options: ["玻璃 ＞ 純水 ＞ 空氣 ＞ 真空", "真空 ＞ 空氣 ＞ 純水 ＞ 玻璃", "空氣 ＞ 真空 ＞ 純水 ＞ 玻璃", "四者光速完全相同"],
+                answer: 1,
+                detail: "光不需要介質即可傳播，在真空中光速最快（約 3×10⁸ m/s），進入介質後速度變慢（真空 ＞ 空氣 ＞ 水 ＞ 玻璃）。",
+                simple: "光跟聲音相反，沒有障礙物（真空）跑最快，介質越密越擠跑越慢！"
+              }
+            ]
+          },
+          {
+            id: "ch4_s2",
+            title: "4-2 光的反射與面鏡成像",
+            quiz: [
+              {
+                q: "一束光線射向光滑平面鏡，已知入射線與「平面鏡鏡面」的夾角為 35°，請問反射角為多少度？",
+                options: ["35°", "55°", "70°", "90°"],
+                answer: 1,
+                detail: "法線垂直於鏡面（90°），入射角為入射線與法線的夾角 = 90° - 35° = 55°。根據反射定律，反射角 ＝ 入射角 ＝ 55°。",
+                simple: "入射角要跟「法線」算，不是跟鏡子算！90° - 35° = 55°！"
+              },
+              {
+                q: "小美身高 160 公分，站在距離平面鏡前方 2 公尺處照鏡子，若她向鏡子走近 0.5 公尺，則鏡中的像與她本人相距多少公尺？像高為多少公分？",
+                options: ["相距 1.5 公尺，像高 160 公分", "相距 3.0 公尺，像高 160 公分", "相距 3.0 公尺，像高 180 公分", "相距 1.5 公尺，像高 120 公分"],
+                answer: 1,
+                detail: "走近 0.5 公尺後，小美距鏡子為 2 - 0.5 = 1.5 公尺。平面鏡物距＝像距，故像也在鏡後 1.5 公尺，人與像總距離 = 1.5 + 1.5 = 3.0 公尺；平面鏡成像永遠等大（160 公分）。",
+                simple: "距離鏡子 1.5m，像也在鏡後 1.5m，加起來就是 3.0m；鏡子裡身高永遠不會變！"
+              }
+            ]
+          },
+          {
+            id: "ch4_s3",
+            title: "4-3 光的折射",
+            quiz: [
+              {
+                q: "光線由空氣斜向射入水中時會發生折射現象，下列關於此折射現象的敘述何者正確？",
+                options: ["折射線會偏離法線", "折射角大於入射角", "光在空氣中的速度大於在水中的速度", "若光線垂直水面入射，折射角為 90°"],
+                answer: 2,
+                detail: "光在空氣中速度（約 3×10⁸ m/s）大於水中速度（約 2.25×10⁸ m/s），進入水中速度變慢，折射線會「偏向法線」，故折射角小於入射角；垂直入射時不偏折（入射角與折射角皆為 0°）。",
+                simple: "光進到水裡速度變慢、腳步變小，所以會「偏向法線（角度變小）」！"
+              },
+              {
+                q: "站在溪邊的漁夫看到水中有一條魚，若他想用魚叉精準叉中這條魚，應該瞄準哪一個位置？",
+                options: ["直接瞄準眼睛看到的魚身正中央", "瞄準眼睛看到的魚的「下方」", "瞄準眼睛看到的魚的「上方」", "瞄準眼睛看到的魚的「後方」"],
+                answer: 1,
+                detail: "魚反射的光從水中進入空氣時偏離法線，人眼逆著折射線看會以為魚在較淺處（視深 ＜ 實深），因此魚實際在看到的下方。",
+                simple: "光折射把水底變淺了，魚其實躲在更深的地方，所以要往「下方」叉！"
+              }
+            ]
+          },
+          {
+            id: "ch4_s4",
+            title: "4-4 透鏡成像",
+            quiz: [
+              {
+                q: "使用焦距為 10 cm 的凸透鏡觀察一枚郵票，若想看到「正立放大的虛像」（當作放大鏡使用），郵票應該放在距離透鏡何處？",
+                options: ["25 cm 處", "20 cm 處", "15 cm 處", "6 cm 處"],
+                answer: 3,
+                detail: "凸透鏡只有當物體放在「焦點以內（物距 ＜ 10 cm）」時，才會形成正立放大的虛像。選項中僅 6 cm 小於焦距 10 cm。",
+                simple: "放大鏡要把東西放在「焦距裡面（＜ 10 cm）」，才會變正立放大！"
+              },
+              {
+                q: "近視眼患者看遠處物體時，影像會成在視網膜前方而模糊不清，配戴「凹透鏡」眼鏡矯正的原理為何？",
+                options: ["凹透鏡能會聚光線，使像前移", "凹透鏡能發散光線，使像後移至視網膜上", "凹透鏡能形成倒立放大實像", "凹透鏡能增加進入眼睛的光速"],
+                answer: 1,
+                detail: "近視眼折光能力過強（焦距太短），需利用「凹透鏡（發散透鏡）」先將光線略微發散，延後會聚點，使影像準確落在視網膜上。",
+                simple: "近視焦點跑太前面（視網膜前），用發散的「凹透鏡」把焦點往後推回視網膜！"
+              }
+            ]
+          },
+          {
+            id: "ch4_s5",
+            title: "4-5 色散與顏色",
+            quiz: [
+              {
+                q: "在暗室中，將一顆「綠葉紅花」的盆栽放在純「藍光」下照射，請問我們看到的葉子與花朵分別呈現什麼顏色？",
+                options: ["綠葉紅花", "黑葉黑花", "藍葉紫花", "黑葉藍花"],
+                answer: 1,
+                detail: "綠葉只反射綠光、紅花只反射紅光。當只有純藍光照射時，綠葉和紅花都會將藍光吸收，沒有任何色光反射進入眼睛，因此兩者皆呈現黑色。",
+                simple: "綠葉只吃別人的光、只吐綠光；遇到純藍光全吸收不吐光，只好變全黑！"
+              },
+              {
+                q: "太陽光通過三稜鏡會分散成紅、橙、黃、綠、藍、靛、紫七種色光，這是因為各色光在玻璃中的何種性質不同？",
+                options: ["傳播速率（折射率）不同，紅光偏折最小、紫光偏折最大", "在真空中的光速不同", "紅光會被三稜鏡吸收", "紫光是不可見光"],
+                answer: 0,
+                detail: "白光由多種色光混合而成，進入玻璃三稜鏡時，紅光速度最快偏折最小，紫光速度最慢偏折最大，因而產生色散現象。",
+                simple: "紅光跑最快轉彎最少（偏折最小），紫光跑最慢轉彎最多（偏折最大）！"
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== 第 5 章 ====================
+      {
+        id: "ch5",
+        badge: "第 5 章",
+        shortTitle: "溫度與熱",
+        fullTitle: "第五章：溫度與熱（溫標、熱量、比熱與熱傳播）",
+        weeks: "第 14–16 週",
+        sections: "5-1 溫度與溫度計｜5-2 熱量｜5-3 比熱｜5-4 熱對物質的影響｜5-5 熱的傳播方式",
+        summary: "區分溫度與熱量的物理意義，掌握比熱公式與熱平衡計算，了解物質熱脹冷縮及三態變化，並分析傳導、對流與輻射。",
+        keyPoints: [
+          {
+            title: "1. 溫度計與溫標換算",
+            formula: "°F = (9/5)°C + 32 ｜ 溫差比例：Δ°C : Δ°F = 100 : 180 = 5 : 9",
+            items: [
+              "<strong>溫度計原理</strong>：利用物質「熱脹冷縮」的性質（如水銀、酒精溫度計；耳溫槍則是偵測紅外線熱輻射）。",
+              "<strong>自訂溫標換算</strong>：利用「(未知溫度 - 冰點) ÷ (沸點 - 冰點) = 定值」列比例式求解。"
+            ]
+          },
+          {
+            title: "2. 熱量（H）、熱平衡與比熱（s）",
+            formula: "H = m × s × ΔT （熱量 ＝ 質量 × 比熱 × 溫度變化）",
+            items: [
+              "<strong>熱量單位</strong>：1 卡（cal）為使 1 公克純水升高 1°C 所需的熱量（1 大卡 kcal = 1000 cal）。",
+              "<strong>熱平衡</strong>：高溫物體放出熱量，低溫物體吸收熱量，直到兩者<strong>溫度相同</strong>為止。無熱量散失時：<strong>H放 ＝ H吸</strong>。",
+              "<strong>比熱（s）意義</strong>：使 1 公克物質升高 1°C 所需的熱量（水的比熱 s = 1 cal/g·°C，極大）。<strong>比熱大者「難熱也難冷」</strong>（升溫慢、降溫也慢）。"
+            ]
+          },
+          {
+            title: "3. 熱對物質的影響",
+            items: [
+              "<strong>熱脹冷縮</strong>：一般物質受熱體積膨脹（氣體膨脹最明顯 ＞ 液體 ＞ 固體）。<strong>水的反常現象</strong>：0°C～4°C 之間受熱體積反而縮小，因此 <strong>4°C 的純水體積最小、密度最大（1 g/cm³）</strong>。",
+              "<strong>狀態變化（潛熱）</strong>：純物質在熔化（0°C 冰融化）或沸騰（100°C 水沸騰）過程中，<strong>持續吸熱但溫度保持不變</strong>。"
+            ]
+          },
+          {
+            title: "4. 熱的三大傳播方式",
+            items: [
+              "<strong>傳導</strong>：主要發生在<strong>固體</strong>（金屬導熱最快，木頭、空氣為熱的不良導體）。",
+              "<strong>對流</strong>：主要發生在<strong>流體（液體與氣體）</strong>，熱流體密度小上升、冷流體密度大下沉。",
+              "<strong>輻射</strong>：<strong>不需任何介質</strong>，以電磁波形式直接傳遞（如太陽熱能傳到地球）。<strong>深色、粗糙表面</strong>易吸熱也易散熱；<strong>淺色、光滑表面</strong>不易吸熱也不易散熱。"
+            ]
+          }
+        ],
+        misconceptions: [
+          {
+            wrong: "「把 80°C 的小杯熱水與 20°C 的大桶冷水混合，達到熱平衡時，最後溫度一定是兩者平均 50°C。」",
+            right: "熱平衡時是「放出的熱量 ＝ 吸收的熱量（H放 = H吸）」，並不是溫度取平均！只有當兩杯水的「質量完全相同」時，末溫才會是 50°C。大桶冷水質量大，末溫會更接近 20°C！",
+            tip: "記憶口訣：熱平衡是「熱量平分」，不是「溫度平分」；質量大的一方較強勢！"
+          },
+          {
+            wrong: "「正在沸騰的 100°C 開水，因為溫度計讀數不再上升，所以水沒有再吸收熱量。」",
+            right: "只要瓦斯爐還在加熱，水就一直在吸收熱量！這些吸收的熱量用來打破水分子間的束縛，讓液態水轉變為水蒸氣（狀態改變），所以溫度才維持在 100°C 不變。",
+            tip: "記憶口訣：三態變化（熔化、沸騰）時，溫度計休息不動，但熱量一直吸！"
+          }
+        ],
+        svgDiagram: `
+          <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="280" fill="#f8fafc" rx="12"/>
+            <g transform="translate(20, 20)">
+              <rect x="0" y="0" width="315" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="157" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(一) 同熱源加熱等質量物質比較</text>
+              <line x1="45" y1="200" x2="285" y2="200" stroke="#334155" stroke-width="2"/>
+              <line x1="45" y1="200" x2="45" y2="42" stroke="#334155" stroke-width="2"/>
+              <text x="285" y="216" text-anchor="end" font-size="11" font-weight="bold" fill="#334155">加熱時間 (t)</text>
+              <text x="20" y="46" font-size="11" font-weight="bold" fill="#334155">溫度(°C)</text>
+              <line x1="45" y1="180" x2="145" y2="55" stroke="#ef4444" stroke-width="3"/>
+              <text x="150" y="62" font-size="11" font-weight="bold" fill="#ef4444">物質甲 (升溫快→比熱小)</text>
+              <line x1="45" y1="180" x2="265" y2="115" stroke="#0284c7" stroke-width="3"/>
+              <text x="165" y="155" font-size="11" font-weight="bold" fill="#0284c7">物質乙 (升溫慢→比熱大)</text>
+              <line x1="130" y1="200" x2="130" y2="74" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <text x="160" y="232" text-anchor="middle" font-size="10.5" fill="#475569">相同時間下，吸熱相同；ΔT 越大代表比熱 s 越小</text>
+            </g>
+            <g transform="translate(350, 20)">
+              <rect x="0" y="0" width="310" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="155" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(二) 保溫瓶真空夾層設計原理</text>
+              <rect x="45" y="65" width="75" height="145" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <rect x="55" y="75" width="55" height="125" rx="4" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect x="65" y="48" width="35" height="22" rx="3" fill="#b45309"/>
+              <line x1="100" y1="58" x2="145" y2="58" stroke="#b45309" stroke-width="1.5"/>
+              <text x="150" y="56" font-size="11" font-weight="bold" fill="#b45309">1. 塑膠/軟木塞蓋緊</text>
+              <text x="150" y="70" font-size="10" fill="#475569">防止「傳導」與「對流」</text>
+              <line x1="115" y1="115" x2="145" y2="115" stroke="#0284c7" stroke-width="1.5"/>
+              <text x="150" y="113" font-size="11" font-weight="bold" fill="#0284c7">2. 雙層玻璃夾層抽真空</text>
+              <text x="150" y="127" font-size="10" fill="#475569">無介質→阻絕「傳導」與「對流」</text>
+              <line x1="110" y1="170" x2="145" y2="170" stroke="#059669" stroke-width="1.5"/>
+              <text x="150" y="168" font-size="11" font-weight="bold" fill="#059669">3. 內壁鍍銀（光滑鏡面）</text>
+              <text x="150" y="182" font-size="10" fill="#475569">反射熱線→減少「熱輻射」</text>
+            </g>
+          </svg>
+        `,
+        lifeExamples: [
+          {
+            title: "台南安平沿海「白天吹海風、夜晚吹陸風」",
+            desc: "海水比熱（1.0）遠大於砂石泥土（約 0.2）。白天太陽曬，陸地升溫快、熱空氣上升，海面冷空氣流向陸地形成「海風」；夜晚陸地降溫快、海面較暖，風由陸地吹向海洋形成「陸風」。"
+          },
+          {
+            title: "台鐵鐵軌接縫留空隙與橋梁伸縮縫",
+            desc: "夏季高溫時鋼鐵與混凝土會發生熱膨脹，若沒有預留伸縮縫，軌道或橋面會互相擠壓變形隆起，造成行車危險。"
+          },
+          {
+            title: "冷凍庫結霜與結冰水的湖面生態",
+            desc: "寒冬湖面降溫時，4°C 的水密度最大會沉入湖底，0°C 的水結冰後密度變小（0.92 g/cm³）浮在表面，隔絕冷空氣，使湖底魚蝦能在 4°C 水中安全過冬。"
+          }
+        ],
+        errorTraps: [
+          {
+            trap: "陷阱一：題目給的溫度不是同一種溫標（混用 °C 與 °F）",
+            detail: "公式 H = m × s × ΔT 中的 ΔT 必須是「攝氏溫差（Δ°C）」！若題目說上升 18°F，必須先換算成上升 10°C（18 × 5/9 = 10）才能代入計算。"
+          },
+          {
+            trap: "陷阱二：加熱「時間」與物質「溫度」不成正比（起始溫度非 0°C）",
+            detail: "加熱時間（吸熱量 H）是與「溫度變化量 ΔT（末溫－初溫）」成正比，而不是與「末溫 T」成正比！計算時務必減去初始溫度。"
+          },
+          {
+            trap: "陷阱三：誤以為冰塊在 0°C 融化時沒有吸熱",
+            detail: "0°C 的冰變成 0°C 的水，雖然溫度計讀數沒變，但每 1 公克冰融化需要吸收 80 卡的熔化熱，因此 0°C 水的內能比 0°C 冰還要高（所以冰塊降溫效果比冰水更好）。"
+          }
+        ],
+        subConcepts: [
+          {
+            id: "ch5_s1",
+            title: "5-1 溫度與溫度計",
+            quiz: [
+              {
+                q: "新聞報導美國紐約今日氣溫為華氏 68°F，請問換算成台灣常用的攝氏溫標為多少 °C？",
+                options: ["15°C", "20°C", "25°C", "30°C"],
+                answer: 1,
+                detail: "根據攝氏與華氏換算公式 °F = (9/5)°C + 32，代入 68 = (9/5)°C + 32 → (9/5)°C = 36 → °C = 36 × (5/9) = 20°C。",
+                simple: "華氏減 32 再乘 5/9：(68 - 32) = 36，36 × 5 ÷ 9 = 20°C！"
+              },
+              {
+                q: "有一支自訂的 X 溫標溫度計，在標準大氣壓下，水的冰點標示為 20°X，沸點標示為 120°X。若用此溫度計測得某液體溫度為 60°X，則相當於攝氏多少 °C？",
+                options: ["30°C", "40°C", "50°C", "60°C"],
+                answer: 1,
+                detail: "利用溫標比例式：(60 - 20) / (120 - 20) = (C - 0) / (100 - 0) → 40 / 100 = C / 100 → C = 40°C。",
+                simple: "X 溫標冰點到沸點剛好也是 100 格（120 - 20 = 100），所以直接 60 - 20 = 40°C！"
+              }
+            ]
+          },
+          {
+            id: "ch5_s2",
+            title: "5-2 熱量",
+            quiz: [
+              {
+                q: "用穩定熱源加熱 200 公克的純水（比熱為 1 cal/g·°C），使其溫度由 25°C 上升至 75°C，若無熱量散失，請問水總共吸收了多少卡的熱量？",
+                options: ["5,000 卡", "10,000 卡", "15,000 卡", "20,000 卡"],
+                answer: 1,
+                detail: "溫度變化 ΔT = 75°C - 25°C = 50°C。代入公式 H = m × s × ΔT = 200 g × 1 cal/g·°C × 50°C = 10,000 卡。",
+                simple: "先算升溫幾度（75 - 25 = 50°C），再把 200 × 1 × 50 = 10,000 卡！"
+              },
+              {
+                q: "將 100 公克、80°C 的熱水倒入 300 公克、20°C 的冷水中混合，若過程無任何熱量散失，達到熱平衡時的最終溫度為多少 °C？",
+                options: ["50°C", "35°C", "40°C", "65°C"],
+                answer: 1,
+                detail: "設末溫為 T°C。熱水放熱 H放 = 100 × 1 × (80 - T)；冷水吸熱 H吸 = 300 × 1 × (T - 20)。由 H放 = H吸 得 80 - T = 3(T - 20) → 4T = 140 → T = 35°C。",
+                simple: "冷水是熱水的 3 倍重，所以熱水降溫幅度是冷水升溫的 3 倍，末溫更靠近冷水（35°C）！"
+              }
+            ]
+          },
+          {
+            id: "ch5_s3",
+            title: "5-3 比熱與熱對物質的影響",
+            quiz: [
+              {
+                q: "同一穩定熱源分別加熱質量皆為 100 公克的甲、乙兩液體，加熱 5 分鐘後，甲液體溫度上升 20°C，乙液體溫度上升 10°C（兩者皆未沸騰），則甲、乙兩液體的比熱比為何？",
+                options: ["2：1", "1：2", "1：1", "4：1"],
+                answer: 1,
+                detail: "同一熱源加熱相同時間，代表兩者吸收的熱量 H 相同；質量 m 也相同。由 H = m × s × ΔT 可知，比熱 s 與溫差 ΔT 成反比。ΔT甲：ΔT乙 = 20：10 = 2：1，故比熱比 s甲：s乙 = 1：2。",
+                simple: "吃一樣多熱量、一樣重，升溫越快代表越容易熱（比熱小），所以比熱比為 1：2！"
+              },
+              {
+                q: "關於「4°C 純水」的物理性質敘述，下列何者正確？",
+                options: ["一定質量的純水在 4°C 時體積最大", "一定質量的純水在 4°C 時密度最大", "4°C 的水加熱到 6°C 時體積會縮小", "4°C 的水冷卻到 2°C 時密度會變大"],
+                answer: 1,
+                detail: "純水在 4°C 時體積最小、密度最大（1.0 g/cm³）。無論從 4°C 升溫或降溫，水的體積都會膨脹、密度都會變小。",
+                simple: "4°C 是水的「最苗條時刻」：體積最小、密度最大！"
+              },
+              {
+                q: "在標準大氣壓下，將一塊 -10°C 的冰塊放在燒杯中用穩定熱源持續加熱，直到全部變成 100°C 的水蒸氣。在「0°C 冰塊融化成 0°C 水」的過程中，下列敘述何者正確？",
+                options: ["冰塊沒有吸收熱量，所以溫度不變", "冰塊持續吸收熱量，且溫度保持在 0°C 不變", "冰塊放出熱量，使周圍空氣變熱", "水分子的排列變得更緊密"],
+                answer: 1,
+                detail: "純物質在三態變化（熔化與沸騰）期間，持續吸收潛熱用來改變分子間排列狀態，因此溫度保持定值不變。",
+                simple: "融化跟沸騰都是「邊吸熱、溫度邊休息不變」的狀態轉換期！"
+              }
+            ]
+          },
+          {
+            id: "ch5_s4",
+            title: "5-4 熱的傳播方式",
+            quiz: [
+              {
+                q: "我們在太陽底下撐傘遮陽時，選擇下列哪一種材質與顏色的陽傘，隔絕太陽熱輻射的效果最好？",
+                options: ["黑色粗糙布面", "黑色光滑亮面", "銀白色光滑亮面", "深藍色絨毛布面"],
+                answer: 2,
+                detail: "太陽熱能主要以「熱輻射」方式傳遞。淺色（銀白色）且光滑的表面反射輻射線的能力最強、吸收熱輻射最少，因此傘下最涼爽。",
+                simple: "淺色＋光滑亮面最會「把太陽熱輻射彈走」，防曬隔熱第一名！"
+              },
+              {
+                q: "真空保溫瓶的雙層玻璃夾層中「抽成真空」，主要是為了阻絕哪兩種熱的傳播方式？",
+                options: ["傳導與輻射", "傳導與對流", "對流與輻射", "只能阻絕輻射"],
+                answer: 1,
+                detail: "傳導與對流都需要「介質（固體、液體或氣體）」才能傳遞熱量，抽成真空沒有介質即可阻絕傳導與對流；而輻射不需介質，需靠內壁鍍銀反射來減少。",
+                simple: "沒空氣（真空）就沒辦法「傳導」和「對流」；要防「輻射」靠內壁亮晶晶鍍銀！"
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== 第 6 章 ====================
+      {
+        id: "ch6",
+        badge: "第 6 章",
+        shortTitle: "物質的基本結構",
+        fullTitle: "第六章：物質的基本結構（元素、原子模型、週期表與化學式）",
+        weeks: "第 17–19 週",
+        sections: "6-1 元素與化合物｜6-2 生活中常見的元素｜6-3 物質結構與原子｜6-4 週期表｜6-5 分子與化學式",
+        summary: "從科學史探索元素與化合物的區別，認識金屬與非金屬特性、原子內部三種基本粒子、元素週期表規律與分子化學式。",
+        keyPoints: [
+          {
+            title: "1. 元素、化合物與常見元素特性",
+            items: [
+              "<strong>純物質分類</strong>：只由「一種原子」組成且無法用化學方法再分解者為<strong>元素</strong>（如 O₂、Fe、Au）；由「兩種以上原子」依固定比例化合而成者為<strong>化合物</strong>（如 H₂O、CO₂、NaCl）。",
+              "<strong>元素符號書寫</strong>：第一個字母<strong>大寫</strong>，第二個字母<strong>小寫</strong>（如鈣 Ca、鈉 Na、氯 Cl、鈷 Co；注意一氧化碳 CO 是化合物）。",
+              "<strong>金屬 vs 非金屬</strong>：金屬常溫多為固態（<strong>汞 Hg 唯一液態金屬</strong>），具光澤、延展性、良導體；非金屬常溫多為氣態或固態（<strong>溴 Br 唯一液態非金屬</strong>），無延展性、多為不良導體（<strong>石墨 C 為例外，可導電</strong>）。",
+              "<strong>同素異形體</strong>：同種元素因原子排列不同而性質迥異（如碳組成的鑽石與石墨）。"
+            ]
+          },
+          {
+            title: "2. 原子模型發展與原子結構",
+            formula: "原子序 ＝ 質子數 ＝ 中性原子的電子數 ｜ 質量數 ＝ 質子數 ＋ 中子數",
+            items: [
+              "<strong>科學史演進</strong>：道耳頓（實心球原子說）→ 湯姆森（發現電子，西瓜模型）→ 拉塞福（α粒子散射發現<strong>原子核</strong>，行星模型）→ 查兌克（發現不帶電的<strong>中子</strong>）。",
+              "<strong>原子內部比較</strong>：<strong>原子核</strong>位於中心，體積極小但集中幾乎全部質量（由帶正電的<strong>質子</strong>與不帶電的<strong>中子</strong>組成）；帶負電的<strong>電子</strong>在核外高速運動（質量極小，約質子的 1/1836）。",
+              "<strong>電中性</strong>：原子內「質子數 ＝ 電子數」，故整體不帶電。"
+            ]
+          },
+          {
+            title: "3. 元素週期表規律",
+            items: [
+              "<strong>排列依據</strong>：現代週期表依「<strong>原子序（質子數）</strong>」由小到大排列（門得列夫早期依原子量排列）。",
+              "<strong>族與週期</strong>：橫列稱為「週期」（共 7 週期）；直行稱為「族」（共 18 族），<strong>同一族元素具有相似的化學性質</strong>（如第 1 族鹼金屬皆易與水反應產生氫氣；第 18 族鈍氣化學性質極穩定）。"
+            ]
+          },
+          {
+            title: "4. 分子與化學式",
+            items: [
+              "<strong>分子概念</strong>：能表現一般純物質化學特性的最小粒子。有單原子分子（He、Ne）、雙原子分子（O₂、N₂、HCl）與多原子分子（H₂O、CO₂、C₆H₁₂O₆）。",
+              "<strong>化學式規則</strong>：金屬寫在左、非金屬寫在右（如 NaCl）；氧化物將氧寫在右（如 CO₂）；數字寫在元素符號「右下角」代表個數（1 省略）。"
+            ]
+          }
+        ],
+        misconceptions: [
+          {
+            wrong: "「氧氣（O₂）是由兩個氧原子結合而成的，所以氧氣是一種化合物。」",
+            right: "氧氣（O₂）雖然有兩個原子，但這兩個原子都是「同一種（氧原子）」，因此氧氣屬於「元素」，而不是化合物！必須由「兩種以上不同原子」組成的純物質（如 H₂O）才是化合物。",
+            tip: "記憶口訣：看「種類」不看「數量」！同種原子抱在一起還是元素！"
+          },
+          {
+            wrong: "「原子的質量數就是這個原子的實際重量（公克數），且同位素的中子數一定相同。」",
+            right: "質量數是「質子數＋中子數」的整數總和，代表相對質量規模（不是實際公克數）。同種元素的質子數一定相同（決定化學性質），但中子數可以不同（稱為同位素，如碳-12 與碳-14）。",
+            tip: "記憶口訣：質子數決定「你是誰」（元素種類），中子數不同只是「胖瘦兄弟」（同位素）！"
+          }
+        ],
+        svgDiagram: `
+          <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="280" fill="#f8fafc" rx="12"/>
+            <g transform="translate(20, 20)">
+              <rect x="0" y="0" width="315" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="157" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(一) 原子結構與符號標示（以碳-12為例）</text>
+              <circle cx="115" cy="130" r="42" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <circle cx="115" cy="130" r="74" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <circle cx="115" cy="130" r="18" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+              <circle cx="109" cy="126" r="5" fill="#ef4444"/><circle cx="121" cy="126" r="5" fill="#ef4444"/>
+              <circle cx="115" cy="136" r="5" fill="#ef4444"/>
+              <circle cx="115" cy="122" r="5" fill="#64748b"/><circle cx="108" cy="134" r="5" fill="#64748b"/><circle cx="122" cy="134" r="5" fill="#64748b"/>
+              <circle cx="115" cy="88" r="4.5" fill="#0284c7"/>
+              <circle cx="115" cy="172" r="4.5" fill="#0284c7"/>
+              <circle cx="41" cy="130" r="4.5" fill="#0284c7"/>
+              <circle cx="189" cy="130" r="4.5" fill="#0284c7"/>
+              <circle cx="115" cy="56" r="4.5" fill="#0284c7"/>
+              <circle cx="115" cy="204" r="4.5" fill="#0284c7"/>
+              <rect x="202" y="48" width="102" height="168" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+              <text x="253" y="88" text-anchor="middle" font-size="28" font-weight="bold" fill="#0f172a">C</text>
+              <text x="225" y="72" text-anchor="end" font-size="14" font-weight="bold" fill="#ef4444">12</text>
+              <text x="225" y="98" text-anchor="end" font-size="14" font-weight="bold" fill="#0284c7">6</text>
+              <text x="253" y="122" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ef4444">左上：質量數(12)</text>
+              <text x="253" y="136" text-anchor="middle" font-size="9.5" fill="#475569">= 質子(6)+中子(6)</text>
+              <text x="253" y="158" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0284c7">左下：原子序(6)</text>
+              <text x="253" y="172" text-anchor="middle" font-size="9.5" fill="#475569">= 質子(6)=電子(6)</text>
+              <text x="253" y="202" text-anchor="middle" font-size="10" font-weight="bold" fill="#059669">電中性：正負電相等</text>
+            </g>
+            <g transform="translate(350, 20)">
+              <rect x="0" y="0" width="310" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+              <text x="155" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">圖(二) 元素週期表重要族別速記</text>
+              <rect x="25" y="55" width="24" height="125" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+              <text x="37" y="120" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c" writing-mode="tb">第1族 鹼金屬</text>
+              <rect x="52" y="75" width="24" height="105" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="64" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309" writing-mode="tb">第2族 鹼土族</text>
+              <rect x="80" y="105" width="120" height="75" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+              <text x="140" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">過渡金屬區</text>
+              <rect x="204" y="75" width="24" height="105" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+              <text x="216" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857" writing-mode="tb">第17族 鹵素</text>
+              <rect x="232" y="55" width="24" height="125" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+              <text x="244" y="120" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8" writing-mode="tb">第18族 鈍氣</text>
+              <text x="155" y="202" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">直行＝族（同族化學性質相似）</text>
+              <text x="155" y="220" text-anchor="middle" font-size="11" fill="#475569">橫列＝週期（依原子序由左至右遞增）</text>
+            </g>
+          </svg>
+        `,
+        lifeExamples: [
+          {
+            title: "鉛筆芯（石墨）與鑽石都是純碳（C）組成的",
+            desc: "石墨與鑽石完全由碳原子構成，屬於「同素異形體」。石墨中碳原子呈層狀排列，質軟、黑色且能導電；鑽石中碳原子呈立體網狀緊密結合，成為自然界最堅硬的透明物質。"
+          },
+          {
+            title: "鹼金屬（鈉、鉀）必須儲存在礦物油中",
+            desc: "第 1 族鹼金屬（鋰、鈉、鉀）活性極大，遇到空氣中的氧氣或水氣會劇烈反應甚至起火燃燒，因此實驗室必須將其浸泡在無水的礦物油（或煤油）中隔絕空氣。"
+          },
+          {
+            title: "霓虹燈與焊接保護氣體（第 18 族鈍氣）",
+            desc: "氦（He）、氖（Ne）、氬（Ar）等鈍氣原子結構極為穩定，幾乎不與其他物質反應。填充在燈泡中可防止鎢絲氧化燒斷，通電時還能發出絢麗色彩。"
+          }
+        ],
+        errorTraps: [
+          {
+            trap: "陷阱一：混淆「Co（鈷）」與「CO（一氧化碳）」",
+            detail: "第二個字母小寫的 Co 是金屬「元素」鈷；兩個字母都大寫的 CO 是由碳與氧組成的「化合物」一氧化碳！大小寫差一點，意義完全不同。"
+          },
+          {
+            trap: "陷阱二：計算中子數時誤用「原子序－質子數」",
+            detail: "質量數 ＝ 質子數 ＋ 中子數，因此「中子數 ＝ 質量數 － 原子序（質子數）」。中子數不一定等於質子數（例如鈾-238 有 92 個質子、146 個中子）。"
+          },
+          {
+            trap: "陷阱三：誤以為第 1 族的「氫（H）」也是鹼金屬",
+            detail: "氫雖然排在週期表第 1 族最上方，但氫是非金屬氣體，並非鹼金屬！第 1 族中的鋰（Li）、鈉（Na）、鉀（K）才是鹼金屬。"
+          }
+        ],
+        subConcepts: [
+          {
+            id: "ch6_s1",
+            title: "6-1 元素與化合物",
+            quiz: [
+              {
+                q: "下列各組物質中，哪一組全部都屬於「元素」？",
+                options: ["水銀（Hg）、鑽石（C）、臭氧（O₃）", "食鹽（NaCl）、純水（H₂O）、二氧化碳（CO₂）", "空氣、黃銅、不鏽鋼", "一氧化碳（CO）、氮氣（N₂）、黃金（Au）"],
+                answer: 0,
+                detail: "A 組皆只由單一種原子組成，屬於元素；B 組皆為化合物；C 組皆為混合物；D 組中的 CO 為化合物。",
+                simple: "臭氧 O₃ 雖然有三個氧原子，但全都是氧原子，所以跟水銀、鑽石一樣都是元素！"
+              },
+              {
+                q: "化學符號「Co」與「CO」看起來很相似，下列關於兩者的分類與名稱敘述何者正確？",
+                options: ["兩者都是金屬元素", "Co 是元素「鈷」，CO 是化合物「一氧化碳」", "Co 是一氧化碳，CO 是元素鈷", "兩者都是混合物"],
+                answer: 1,
+                detail: "元素符號遵循「一大二小」規則，Co 為元素鈷；兩個大寫字母並排代表兩種原子化合，CO 為一氧化碳（化合物）。",
+                simple: "一大一小（Co）是元素鈷；兩個都大寫（CO）是碳＋氧＝一氧化碳！"
+              }
+            ]
+          },
+          {
+            id: "ch6_s2",
+            title: "6-2 生活中常見的元素",
+            quiz: [
+              {
+                q: "關於常溫常壓下常見金屬與非金屬元素的性質，下列敘述何者「錯誤」？",
+                options: ["汞（Hg）是常溫常壓下唯一的液態金屬", "溴（Br）是常溫常壓下唯一的液態非金屬", "非金屬元素全部都不具備導電性", "鑽石與石墨皆由碳元素組成，但因原子排列不同而性質迥異"],
+                answer: 2,
+                detail: "非金屬元素大多為熱與電的不良導體，但「石墨（碳）」是例外，它具有良好的導電性，常作為乾電池的電極。",
+                simple: "非金屬大多不導電，但「石墨（鉛筆芯）」是可以導電的超級大例外！"
+              },
+              {
+                q: "地殼中含量最多的金屬元素與非金屬元素依序為何？（常應用於製造鋁門窗與半導體矽晶圓）",
+                options: ["鐵、氧", "鋁、氧", "金、碳", "銅、氮"],
+                answer: 1,
+                detail: "地殼中元素含量前四名為「氧（O）、矽（Si）、鋁（Al）、鐵（Fe）」，因此含量最多的非金屬為氧，最多的金屬為鋁。",
+                simple: "背口訣「養（氧）細（矽）旅（鋁）鐵」，地殼最多非金屬是氧、最多金屬是鋁！"
+              }
+            ]
+          },
+          {
+            id: "ch6_s3",
+            title: "6-3 物質結構與原子",
+            quiz: [
+              {
+                q: "已知某中性原子的原子序為 17，質量數為 35，請問此原子核內的「質子數、中子數、核外電子數」依序為何？",
+                options: ["17、18、17", "17、35、17", "18、17、18", "35、17、18"],
+                answer: 0,
+                detail: "原子序 ＝ 質子數 ＝ 17；中性原子電子數 ＝ 質子數 ＝ 17；中子數 ＝ 質量數 － 質子數 ＝ 35 - 17 = 18。",
+                simple: "原子序 17 就是質子 17、電子 17；質量數減原子序（35 - 17 = 18）就是中子數！"
+              },
+              {
+                q: "在化學史上，科學家透過不同實驗逐步揭開原子的神祕面紗。請問發現「原子中心具有體積極小、質量極集中的原子核」的科學家是誰？",
+                options: ["道耳頓", "湯姆森", "拉塞福", "查兌克"],
+                answer: 2,
+                detail: "道耳頓提出原子說；湯姆森發現電子；拉塞福利用 α 粒子散射實驗發現原子核；查兌克發現中子。",
+                simple: "記口訣：道耳頓原子、湯姆森電子、拉塞福原子核、查兌克中子！"
+              }
+            ]
+          },
+          {
+            id: "ch6_s4",
+            title: "6-4 週期表",
+            quiz: [
+              {
+                q: "下列關於元素週期表的敘述，何者正確？",
+                options: ["現代週期表是依照元素原子量由小到大排列", "同一橫列稱為「族」，同一橫列的元素化學性質相似", "第 17 族稱為鹵素，第 18 族稱為鈍氣", "第 1 族最上方的氫元素屬於鹼金屬"],
+                answer: 2,
+                detail: "A：現代週期表依「原子序」排列；B：同一「直行」稱為族，同族性質相似；D：氫為非金屬氣體，不屬於鹼金屬。",
+                simple: "直行才是「族」（家族成員個性像），第 17 族鹵素、第 18 族鈍氣完全正確！"
+              },
+              {
+                q: "鈉（Na）與鉀（K）在週期表中位於同一「族」，這代表這兩種元素具有下列哪一項共同特徵？",
+                options: ["中子數完全相同", "化學性質相似（例如皆易與水劇烈反應產生氫氣）", "原子質量完全相等", "常溫常壓下皆為氣態"],
+                answer: 1,
+                detail: "週期表中同一族（直行）的元素具有相似的化學性質，鈉與鉀同屬第 1 族鹼金屬，投入水中皆會劇烈反應並使酚酞變紅。",
+                simple: "同族元素就像同一個家族的兄弟，化學個性（反應特性）非常相似！"
+              }
+            ]
+          },
+          {
+            id: "ch6_s5",
+            title: "6-5 分子與化學式",
+            quiz: [
+              {
+                q: "葡萄糖的分子式為 C₆H₁₂O₆，下列關於一個葡萄糖分子的敘述何者正確？",
+                options: ["由 3 個原子所組成", "含有 6 個碳元素、12 個氫元素、6 個氧元素", "由碳、氫、氧三種元素組成，共含 24 個原子", "屬於一種混合物"],
+                answer: 2,
+                detail: "「元素」是宏觀種類概念，不講「幾個元素」，應說「幾個原子」。一個 C₆H₁₂O₆ 分子含有 6 個碳原子、12 個氫原子、6 個氧原子，合計 6 + 12 + 6 = 24 個原子，屬於純物質（化合物）。",
+                simple: "種類說「元素（3 種）」，數量說「原子（6+12+6 = 24 個）」！"
+              },
+              {
+                q: "依據化學式書寫規則，已知鎂離子帶 +2 電荷（Mg²⁺）、氯離子帶 -1 電荷（Cl⁻），則氯化鎂的正確化學式應如何表示？",
+                options: ["Cl₂Mg", "MgCl", "MgCl₂", "Mg₂Cl"],
+                answer: 2,
+                detail: "化合物整體須保持電中性，1 個 Mg²⁺ 需搭配 2 個 Cl⁻ 才能使正負電荷總和為零，且金屬寫在左、非金屬寫在右，故寫為 MgCl₂。",
+                simple: "金屬放左邊（Mg），正負電荷要抵銷（+2 配兩個 -1），所以是 MgCl₂！"
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== 跨科主題 ====================
+      {
+        id: "cross",
+        badge: "跨科主題",
+        shortTitle: "太陽與光熱應用",
+        fullTitle: "跨科主題：地球的生命之光——太陽（光熱、散射與日地月運動）",
+        weeks: "第 20–21 週",
+        sections: "1.生命原動力｜2.地球能源｜3.太陽的畫布｜4.紅外線與紫外線｜5.光的直進與日地月運動｜6.光速測定",
+        summary: "統整全學期光學、熱學與能量轉換概念，解釋地球適居帶、天空顏色散射、不可見光，以及月相變化與日月食成因。",
+        keyPoints: [
+          {
+            title: "1. 太陽輻射、適居區與能源轉換",
+            items: [
+              "<strong>適居區（Habitable Zone）</strong>：行星距離恆星的遠近決定接收到的輻射能量。地球位於適居區內，溫度適中使表面能維持<strong>液態水</strong>，孕育生命。",
+              "<strong>能量形式轉換</strong>：太陽能（光能與熱能）透過植物光合作用轉為「化學能」，帶動水循環與風力轉為「動能」，並經由太陽能板發電轉為「電能」。"
+            ]
+          },
+          {
+            title: "2. 太陽的畫布（光散射）與不可見光",
+            items: [
+              "<strong>光的散射現象</strong>：太陽光通過地球大氣層時，空氣分子與懸浮微粒會將波長較短的<strong>藍紫光向四面八方散射</strong>，使白天天空呈現湛藍色；黃昏時陽光斜射穿過厚厚大氣層，藍光幾乎散射殆盡，剩下穿透力強的紅橙光到達地面，形成夕陽紅。",
+              "<strong>紅外線（IR）與紫外線（UV）</strong>：太陽光譜中，紅光外側為<strong>紅外線</strong>（熱效應顯著，用於耳溫槍、遙控器、夜視鏡）；紫光外側為<strong>紫外線</strong>（能量高，可殺菌、幫助人體合成維生素 D，過量會曬傷）。"
+            ]
+          },
+          {
+            title: "3. 光的直進性與日、地、月運動",
+            items: [
+              "<strong>月相變化（週期約 29.5 天）</strong>：月球本身不發光，靠反射太陽光發亮。農曆初一（朔/新月）月球在日地之間，背光面朝向地球故看不見；農曆十五（望/滿月）地球在日月之間，受光面朝向地球。",
+              "<strong>日食與月食（光的直進影子現象）</strong>：<strong>日食</strong>發生於農曆初一（日—月—地成一直線，月球本影落在地球上）；<strong>月食</strong>發生於農曆十五（日—地—月成一直線，月球進入地球本影區）。因月球公轉軌道與地球公轉軌道有約 5° 夾角，並非每月都有日月食。"
+            ]
+          },
+          {
+            title: "4. 光速測定科學史",
+            items: [
+              "從伽利略提燈實驗（光速太快無法用人工反應測量），到丹麥天文學家<strong>羅默（Rømer）</strong>觀測木星衛星食的時間差推算光速，再到物理學家利用旋轉齒輪與旋轉鏡精測出光速約 <strong>3 × 10⁸ m/s</strong>。"
+            ]
+          }
+        ],
+        misconceptions: [
+          {
+            wrong: "「月亮本身會發光，而且月相盈虧（初一到十五形狀改變）是因為地球的影子遮住了月亮。」",
+            right: "月亮不會發光，是反射太陽光！一般每個月的「月相變化」是因為月球繞地球公轉，我們看到月球被太陽照亮那一半的比例不同；只有當日、地、月剛好排成一直線，地球影子真正遮住月球時，才叫做「月食」（發生在滿月時）！",
+            tip: "記憶口訣：平常月圓月缺是「看的角度不同（月相）」，被地球影子遮住才叫「月食」！"
+          },
+          {
+            wrong: "「因為大氣層會把紅光散射掉，所以夕陽看起來才是紅色的。」",
+            right: "剛好相反！大氣層最容易散射的是波長短的「藍光」！黃昏時陽光斜射大氣層路徑變長，藍光在半路就被散射光了，只有波長較長、最不容易被散射的「紅光」能穿透大氣到達我們的眼睛！",
+            tip: "記憶口訣：藍光愛散射（滿天藍），紅光最耐跑（夕陽紅）！"
+          }
+        ],
+        svgDiagram: `
+          <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="280" fill="#0f172a" rx="12"/>
+            <g transform="translate(20, 20)">
+              <rect x="0" y="0" width="350" height="240" fill="#1e293b" stroke="#334155" stroke-width="1.5" rx="10"/>
+              <text x="175" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#f8fafc">圖(一) 日食與月食（光的直進性應用）</text>
+              <text x="18" y="48" font-size="11" font-weight="bold" fill="#fbbf24">【日食】農曆初一（朔）：日 — 月 — 地</text>
+              <circle cx="55" cy="82" r="22" fill="#f59e0b"/>
+              <text x="55" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">太陽</text>
+              <polygon points="55,60 220,75 220,89 55,104" fill="#fef08a" opacity="0.25"/>
+              <circle cx="220" cy="82" r="7" fill="#cbd5e1"/>
+              <text x="220" y="69" text-anchor="middle" font-size="10" fill="#e2e8f0">月球</text>
+              <polygon points="220,75 295,82 220,89" fill="#020617"/>
+              <circle cx="305" cy="82" r="14" fill="#0284c7"/>
+              <text x="305" y="108" text-anchor="middle" font-size="10" fill="#7dd3fc">地球</text>
+              <line x1="20" y1="126" x2="330" y2="126" stroke="#334155" stroke-width="1"/>
+              <text x="18" y="148" font-size="11" font-weight="bold" fill="#38bdf8">【月食】農曆十五（望）：日 — 地 — 月</text>
+              <circle cx="55" cy="185" r="22" fill="#f59e0b"/>
+              <text x="55" y="189" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">太陽</text>
+              <polygon points="55,163 210,171 210,199 55,207" fill="#fef08a" opacity="0.25"/>
+              <circle cx="210" cy="185" r="14" fill="#0284c7"/>
+              <text x="210" y="212" text-anchor="middle" font-size="10" fill="#7dd3fc">地球</text>
+              <polygon points="210,171 315,185 210,199" fill="#020617"/>
+              <circle cx="275" cy="185" r="7" fill="#dc2626"/>
+              <text x="275" y="212" text-anchor="middle" font-size="10" fill="#fca5a5">月球(入影)</text>
+            </g>
+            <g transform="translate(385, 20)">
+              <rect x="0" y="0" width="275" height="240" fill="#1e293b" stroke="#334155" stroke-width="1.5" rx="10"/>
+              <text x="137" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#f8fafc">圖(二) 大氣層光散射原理</text>
+              <path d="M 20 215 Q 137 155 255 215" fill="none" stroke="#38bdf8" stroke-width="18" opacity="0.25"/>
+              <path d="M 20 225 Q 137 165 255 225" fill="#0369a1"/>
+              <text x="137" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">地球表面</text>
+              <line x1="137" y1="45" x2="137" y2="175" stroke="#fde047" stroke-width="3"/>
+              <text x="137" y="42" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fde047">正午陽光(路徑短)</text>
+              <circle cx="137" cy="120" r="18" fill="#38bdf8" opacity="0.45"/>
+              <text x="195" y="110" font-size="10" font-weight="bold" fill="#7dd3fc">藍光散射滿天</text>
+              <text x="195" y="123" font-size="10" fill="#bae6fd">→ 天空呈蔚藍色</text>
+              <line x1="25" y1="115" x2="137" y2="180" stroke="#fb7185" stroke-width="3"/>
+              <text x="65" y="95" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fda4af">黃昏斜射(路徑長)</text>
+              <text x="68" y="152" text-anchor="middle" font-size="9.5" fill="#fecdd3">藍光散盡、紅光穿透</text>
+              <text x="68" y="165" text-anchor="middle" font-size="10" font-weight="bold" fill="#fb7185">→ 夕陽呈橙紅色</text>
+            </g>
+          </svg>
+        `,
+        lifeExamples: [
+          {
+            title: "全球暖化與溫室效應（紅外線吸收）",
+            desc: "太陽輻射以可見光與短波為主穿透大氣層加熱地表；地表受熱後向外釋放「紅外線」熱輻射，大氣中的二氧化碳、甲烷等溫室氣體會吸收這些紅外線並將熱量留在地表。"
+          },
+          {
+            title: "汽車霧燈採用黃光或橙紅光",
+            desc: "起霧時空氣中懸浮微粒極多，波長短的藍白光容易被水霧散射成一片白茫茫；波長較長的黃光或紅光散射程度低、穿透力強，能讓對向來車更清楚看見。"
+          },
+          {
+            title: "太陽能熱水器與太陽能光電板",
+            desc: "屋頂常見的太陽能板利用光電效應將「太陽輻射（光能）」直接轉換為「電能」；而太陽能熱水器則是利用深色集熱管吸收「熱輻射」將冷水加熱。"
+          }
+        ],
+        errorTraps: [
+          {
+            trap: "陷阱一：把「日食」與「月食」的農曆日期及三者排列順序搞反",
+            detail: "日食是太陽被月亮擋住，所以月亮在中間（日—月—地），發生在「農曆初一（朔）」；月食是月亮跑進地球影子裡，所以地球在中間（日—地—月），發生在「農曆十五（望）」。"
+          },
+          {
+            trap: "陷阱二：誤以為「紫外線」就是讓我們曬太陽覺得熱的主要原因",
+            detail: "讓人感覺溫暖、熱辣辣的不可見光主要是「紅外線」（熱效應強）；紫外線雖然能量高會使皮膚曬黑曬傷，但它主要引起光化學反應而非直接熱感。"
+          },
+          {
+            trap: "陷阱三：認為只要農曆初一或十五就一定會發生日食或月食",
+            detail: "由於月球繞地球的公轉軌道面（白道）與地球繞太陽的軌道面（黃道）有約 5° 的夾角，多數初一或十五時影子會偏上方或偏下方，只有三者剛好排成同一直線時才會發生日月食。"
+          }
+        ],
+        subConcepts: [
+          {
+            id: "cross_s1",
+            title: "主題1-2 太陽輻射與地球能源",
+            quiz: [
+              {
+                q: "天文學家在尋找太陽系外可能孕育生命的類地行星時，會特別關注行星是否位於恆星周圍的「適居區（Habitable Zone）」，適居區最核心的判斷標準是什麼？",
+                options: ["行星表面是否有濃密的氧氣", "行星表面溫度是否適中，能讓「液態水」穩定存在", "行星是否有巨大的衛星", "行星自轉速度是否跟地球完全一樣"],
+                answer: 1,
+                detail: "距離恆星太近水會蒸發、太遠水會結冰。適居區是指行星接收到的恆星輻射能恰到好處，使地表溫度能維持「液態水」存在的區域。",
+                simple: "有液態水才有機會孕育生命！適居區就是「不冷不熱、水能保持液態」的黃金地帶！"
+              },
+              {
+                q: "綠色植物進行光合作用製造葡萄糖，以及屋頂太陽能光電板發電，這兩種過程分別將太陽輻射能轉換為何種形式的能量？",
+                options: ["皆轉換為熱能", "化學能、電能", "動能、化學能", "電能、核能"],
+                answer: 1,
+                detail: "光合作用將光能儲存於葡萄糖分子鍵結中（化學能）；太陽能光電板則直接將光能轉換為電能。",
+                simple: "植物把陽光存成食物（化學能），太陽能板把陽光變成電力（電能）！"
+              }
+            ]
+          },
+          {
+            id: "cross_s2",
+            title: "主題3-4 太陽的畫布與紅外線",
+            quiz: [
+              {
+                q: "晴朗的白天天空看起來是蔚藍色的，而黃昏時的夕陽卻呈現橙紅色，造成這兩種自然現象的共同光學原理為何？",
+                options: ["光的全反射", "大氣層對不同色光的散射程度不同", "光的三稜鏡色散", "海水的顏色反射到天空"],
+                answer: 1,
+                detail: "大氣層中的氣體分子對波長較短的藍光散射較強，使白天天空呈藍色；黃昏陽光斜射大氣層路徑變長，藍光散射殆盡，剩波長較長的紅橙光到達地面形成夕陽紅。",
+                simple: "天空藍與夕陽紅都是「大氣散射」的傑作：藍光愛亂跑、紅光穿透力強！"
+              },
+              {
+                q: "關於太陽光譜中的「紅外線」與「紫外線」，下列敘述何者正確？",
+                options: ["兩者皆屬於人眼可以直接看見的可見光", "紅外線在真空中的傳播速度比紫外線快", "耳溫槍與電視遙控器主要是利用紅外線運作", "紫外線波長比紅外線長，熱效應更明顯"],
+                answer: 2,
+                detail: "A：兩者皆為不可見光；B：所有電磁波（含可見光、紅外線、紫外線）在真空中光速皆相同（3×10⁸ m/s）；D：紫外線波長比紅外線短，紅外線熱效應較明顯。",
+                simple: "耳溫槍量體溫靠「紅外線」熱輻射，消毒殺菌靠「紫外線」高能量！"
+              }
+            ]
+          },
+          {
+            id: "cross_s3",
+            title: "主題5-6 日地月運動與光速測定",
+            quiz: [
+              {
+                q: "當地球上發生「日全食」奇觀時，太陽、地球、月球三者的相對位置與農曆日期為何？",
+                options: ["日—地—月，農曆十五", "日—月—地，農曆初一", "月—日—地，農曆初一", "日—月—地，農曆十五"],
+                answer: 1,
+                detail: "日食是月球運行到太陽與地球之間（日—月—地），月球影子遮住太陽所致，此時月球背光面朝向地球，為農曆初一（朔）。",
+                simple: "太陽被月亮擋住＝月亮在中間（日—月—地），而且一定是農曆初一（新月）！"
+              },
+              {
+                q: "早在 17 世紀，丹麥天文學家羅默（Rømer）就成功推算出光具有有限的傳播速度，請問他當時是透過觀察哪一種天文現象發現時間差異的？",
+                options: ["月球表面環形山的影子變化", "木星的衛星（木衛一）進出木星影子的時間差", "哈雷彗星回歸的週期變化", "太陽黑子在太陽表面的移動速度"],
+                answer: 1,
+                detail: "羅默長期觀測木星衛星進入木星本影（衛星食）的時間，發現當地球公轉遠離木星時，觀測到的食相會比預測延遲，進而推算出光在真空中傳播需要時間。",
+                simple: "羅默看「木星衛星躲進影子」的時間誤差，成為史上第一位算出光速的科學家！"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 狀態管理與 LocalStorage 持久化（支援第三層子概念獨立與總測驗狀態）
+    // =========================================================================
+    const STORAGE_KEY = "shenggong_115_1_science_v2_3layer";
+    let state = {
+      activeChapterId: "ch1",
+      activeSubTab: "keypoints", // keypoints | myths | life | traps | quiz
+      activeSubConceptId: "ch1_s1", // "ch1_s1" | ... | "ALL"
+      onlyWrongFilter: false,
+      userAnswers: {}, // { "ch1_s1_0": 1, ... }
+      submittedScoping: {} // { "ch1_s1": true, ... } 以子概念為單位紀錄批改狀態
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("無法讀取本機儲存紀錄:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("無法寫入本機儲存紀錄:", e);
+      }
+    }
+
+    function showToast(msg, icon = "💡") {
+      const toast = document.getElementById("toast-msg");
+      document.getElementById("toast-text").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
+    }
+
+    // 確保切換章節時 activeSubConceptId 合法
+    function ensureValidSubConcept(ch) {
+      if (state.activeSubConceptId === "ALL") return;
+      const exists = ch.subConcepts.some(sc => sc.id === state.activeSubConceptId);
+      if (!exists) {
+        state.activeSubConceptId = ch.subConcepts[0].id;
+      }
+    }
+
+    // =========================================================================
+    // 計算統計數據（全學期、單章節、各子概念）
+    // =========================================================================
+    function getStats() {
+      let totalCorrect = 0;
+      let totalQuestions = 0;
+      let wrongList = [];
+
+      CURRICULUM_DATA.forEach(ch => {
+        ch.subConcepts.forEach(sc => {
+          const isScSubmitted = !!state.submittedScoping[sc.id];
+          sc.quiz.forEach((qItem, idx) => {
+            totalQuestions++;
+            const key = `${sc.id}_${idx}`;
+            const chosen = state.userAnswers[key];
+            if (isScSubmitted && chosen !== undefined) {
+              if (chosen === qItem.answer) {
+                totalCorrect++;
+              } else {
+                wrongList.push({
+                  chapterId: ch.id,
+                  chapterBadge: ch.badge,
+                  chapterTitle: ch.shortTitle,
+                  subConceptId: sc.id,
+                  subConceptTitle: sc.title,
+                  qIndex: idx,
+                  question: qItem.q,
+                  options: qItem.options,
+                  chosen: chosen,
+                  answer: qItem.answer,
+                  detail: qItem.detail,
+                  simple: qItem.simple
+                });
+              }
+            }
+          });
+        });
+      });
+
+      return { totalCorrect, totalQuestions, wrongList };
+    }
+
+    // =========================================================================
+    // 渲染函數
+    // =========================================================================
+    function renderAll() {
+      const ch = CURRICULUM_DATA.find(c => c.id === state.activeChapterId);
+      ensureValidSubConcept(ch);
+      renderHeaderStats();
+      renderChapterNav();
+      renderChapterBanner();
+      renderSubTabNav();
+      renderContentArea();
+    }
+
+    function renderHeaderStats() {
+      const { totalCorrect, totalQuestions, wrongList } = getStats();
+      const pct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+      document.getElementById("global-progress-text").textContent = `${totalCorrect} / ${totalQuestions} 題 (${pct}%)`;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+      document.getElementById("wrong-count-badge").textContent = wrongList.length;
+    }
+
+    function renderChapterNav() {
+      const nav = document.getElementById("chapter-nav");
+      nav.innerHTML = CURRICULUM_DATA.map(ch => {
+        const isActive = ch.id === state.activeChapterId;
+        let chTotal = 0;
+        let chCorrect = 0;
+        let anySubmitted = false;
+
+        ch.subConcepts.forEach(sc => {
+          const isSub = !!state.submittedScoping[sc.id];
+          if (isSub) anySubmitted = true;
+          sc.quiz.forEach((q, idx) => {
+            chTotal++;
+            if (isSub && state.userAnswers[`${sc.id}_${idx}`] === q.answer) {
+              chCorrect++;
+            }
+          });
+        });
+
+        let scoreBadge = "";
+        if (anySubmitted) {
+          const allRight = chCorrect === chTotal;
+          scoreBadge = `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded-md ${allRight ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${chCorrect}/${chTotal}</span>`;
+        }
+
+        return `
+          <button
+            onclick="selectChapter('${ch.id}')"
+            class="text-left p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between min-h-[76px] ${
+              isActive
+                ? 'bg-ocean-700 text-white border-ocean-700 shadow-md ring-2 ring-ocean-600/30'
+                : 'bg-white hover:bg-ocean-50/70 text-slate-700 border-slate-200 hover:border-ocean-300'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-emerald-200' : 'bg-slate-100 text-ocean-700'}">${ch.badge}</span>
+              ${scoreBadge}
+            </div>
+            <div class="font-bold text-sm mt-1.5 leading-snug line-clamp-1">${ch.shortTitle}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderChapterBanner() {
+      const ch = CURRICULUM_DATA.find(c => c.id === state.activeChapterId);
+      const banner = document.getElementById("chapter-banner");
+      banner.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap text-xs font-semibold text-ocean-700 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-ocean-600 text-white">${ch.badge}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">教學期程：${ch.weeks}</span>
+              <span class="text-slate-500">${ch.sections}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">${ch.fullTitle}</h2>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${ch.summary}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSubTabNav() {
+      const tabs = [
+        { id: "keypoints", label: "學習重點", icon: "📘" },
+        { id: "myths", label: "迷思概念圖象說明", icon: "🧠" },
+        { id: "life", label: "生活例子", icon: "🌱" },
+        { id: "traps", label: "易錯類型", icon: "⚠️" },
+        { id: "quiz", label: "概念檢核題（含子概念分節）", icon: "✍️" }
+      ];
+
+      const ch = CURRICULUM_DATA.find(c => c.id === state.activeChapterId);
+      let wrongInCh = 0;
+      let anySubmitted = false;
+      ch.subConcepts.forEach(sc => {
+        if (state.submittedScoping[sc.id]) {
+          anySubmitted = true;
+          sc.quiz.forEach((q, idx) => {
+            if (state.userAnswers[`${sc.id}_${idx}`] !== q.answer) wrongInCh++;
+          });
+        }
+      });
+
+      const nav = document.getElementById("subtab-nav");
+      nav.innerHTML = tabs.map(t => {
+        const active = t.id === state.activeSubTab;
+        let extraBadge = "";
+        if (t.id === "quiz" && anySubmitted) {
+          extraBadge = wrongInCh > 0
+            ? `<span class="ml-1.5 px-1.5 py-0.5 text-xs rounded-full bg-rose-100 text-rose-700 font-bold">${wrongInCh} 錯題</span>`
+            : `<span class="ml-1.5 px-1.5 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-700 font-bold">全對</span>`;
+        }
+
+        return `
+          <button
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectSubTab('${t.id}')"
+            class="px-4 py-2.5 rounded-t-xl font-bold text-sm transition-all flex items-center gap-1.5 cursor-pointer border-b-2 ${
+              active
+                ? 'bg-white text-ocean-700 border-ocean-600 shadow-sm'
+                : 'text-slate-600 hover:text-ocean-700 hover:bg-white/60 border-transparent'
+            }"
+          >
+            <span>${t.icon}</span>
+            <span>${t.label}</span>
+            ${extraBadge}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderContentArea() {
+      const ch = CURRICULUM_DATA.find(c => c.id === state.activeChapterId);
+      const area = document.getElementById("content-area");
+      area.classList.remove("animate-fade");
+      void area.offsetWidth;
+      area.classList.add("animate-fade");
+
+      switch (state.activeSubTab) {
+        case "keypoints":
+          area.innerHTML = renderKeyPoints(ch);
+          break;
+        case "myths":
+          area.innerHTML = renderMyths(ch);
+          break;
+        case "life":
+          area.innerHTML = renderLifeExamples(ch);
+          break;
+        case "traps":
+          area.innerHTML = renderErrorTraps(ch);
+          break;
+        case "quiz":
+          area.innerHTML = renderQuiz(ch);
+          break;
+      }
+    }
+
+    // 分頁一：學習重點
+    function renderKeyPoints(ch) {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-lg font-bold text-slate-800">核心知識架構與公式整理</h3>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-700 font-semibold">翰林版重點精華</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${ch.keyPoints.map(kp => `
+              <div class="p-5 rounded-2xl border border-slate-200/90 bg-slate-50/40 hover:bg-white hover:shadow-md transition">
+                <h4 class="text-base font-bold text-ocean-800 mb-2.5 flex items-center gap-2">
+                  <span class="w-1.5 h-5 rounded-full bg-mint-500 inline-block"></span>
+                  ${kp.title}
+                </h4>
+                ${kp.formula ? `
+                  <div class="formula-box px-3.5 py-2.5 rounded-xl mb-3 text-sm font-bold text-ocean-900 tracking-wide">
+                    📐 核心公式：${kp.formula}
+                  </div>
+                ` : ''}
+                <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                  ${kp.items.map(item => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-mint-600 font-bold mt-0.5">•</span>
+                      <span>${item}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 分頁二：迷思概念圖象說明
+    function renderMyths(ch) {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">迷思概念圖象說明（視覺破除盲點）</h3>
+              <p class="text-xs text-slate-500 mt-0.5">對照常見錯誤直覺與正確科學原理，搭配清晰圖解建立正確模型</p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-slate-100 to-sky-50 border border-slate-200 svg-container shadow-inner">
+            ${ch.svgDiagram}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${ch.misconceptions.map((m, i) => `
+              <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm flex flex-col">
+                <div class="p-4 bg-rose-50/90 border-b border-rose-100">
+                  <div class="flex items-center gap-2 text-rose-700 font-bold text-xs uppercase tracking-wider mb-1">
+                    <span>❌ 常見迷思概念 #${i + 1}</span>
+                  </div>
+                  <p class="text-sm font-semibold text-rose-950 leading-relaxed">${m.wrong}</p>
+                </div>
+                <div class="p-4 bg-emerald-50/60 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-1">
+                      <span>✅ 正確科學觀念</span>
+                    </div>
+                    <p class="text-sm text-slate-800 leading-relaxed">${m.right}</p>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-emerald-200/70 text-xs font-bold text-ocean-800 flex items-center gap-1.5">
+                    <span>💡</span>
+                    <span>${m.tip}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 分頁三：生活例子
+    function renderLifeExamples(ch) {
+      return `
+        <div class="space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-lg font-bold text-slate-800">生活中的自然科學應用</h3>
+            <p class="text-xs text-slate-500 mt-0.5">將課本原理連結到日常經驗與在地生活觀察</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${ch.lifeExamples.map((ex, idx) => `
+              <div class="p-5 rounded-2xl border border-emerald-200/80 bg-gradient-to-b from-mint-50/70 to-white shadow-sm flex flex-col">
+                <div class="w-8 h-8 rounded-xl bg-mint-600 text-white font-bold text-sm flex items-center justify-center mb-3 shadow-sm">
+                  0${idx + 1}
+                </div>
+                <h4 class="text-base font-bold text-slate-900 mb-2">${ex.title}</h4>
+                <p class="text-sm text-slate-700 leading-relaxed flex-1">${ex.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 分頁四：易錯類型
+    function renderErrorTraps(ch) {
+      return `
+        <div class="space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-lg font-bold text-slate-800">段考與會考高頻易錯題型</h3>
+            <p class="text-xs text-slate-500 mt-0.5">掌握命題老師最愛設計的題意陷阱與避坑策略</p>
+          </div>
+          <div class="space-y-3.5">
+            ${ch.errorTraps.map((t, idx) => `
+              <div class="p-4 sm:p-5 rounded-2xl border-l-4 border-amber-500 bg-amber-50/50 border border-amber-200/80">
+                <div class="flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold shrink-0 mt-0.5">避坑 ${idx + 1}</span>
+                  <div>
+                    <h4 class="text-base font-bold text-amber-950 mb-1.5">${t.trap}</h4>
+                    <p class="text-sm text-slate-700 leading-relaxed">${t.detail}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 分頁五：第三層子概念導覽 + 概念檢核題 + 錯題診斷室
+    // =========================================================================
+    function renderQuiz(ch) {
+      ensureValidSubConcept(ch);
+      const isAllMode = state.activeSubConceptId === "ALL";
+      const targetSubConcepts = isAllMode
+        ? ch.subConcepts
+        : ch.subConcepts.filter(sc => sc.id === state.activeSubConceptId);
+
+      // 彙整當前第三層範圍內的所有題目
+      let scopedQuestions = [];
+      targetSubConcepts.forEach(sc => {
+        const isScSubmitted = !!state.submittedScoping[sc.id];
+        sc.quiz.forEach((qItem, idx) => {
+          const key = `${sc.id}_${idx}`;
+          const chosen = state.userAnswers[key];
+          scopedQuestions.push({
+            ...qItem,
+            scId: sc.id,
+            scTitle: sc.title,
+            qIndex: idx,
+            key,
+            chosen,
+            isSubmitted: isScSubmitted,
+            isCorrect: isScSubmitted && chosen === qItem.answer,
+            isWrong: isScSubmitted && chosen !== undefined && chosen !== qItem.answer
+          });
+        });
+      });
+
+      const submittedCount = scopedQuestions.filter(q => q.isSubmitted).length;
+      const allScopedSubmitted = submittedCount === scopedQuestions.length && scopedQuestions.length > 0;
+      const correctCount = scopedQuestions.filter(q => q.isCorrect).length;
+      const wrongItems = scopedQuestions.filter(q => q.isWrong);
+      const score = scopedQuestions.length > 0 ? Math.round((correctCount / scopedQuestions.length) * 100) : 0;
+      const optionLabels = ["A", "B", "C", "D"];
+
+      // 計算全章節的總完成度（供「全部子概念總測驗」膠囊顯示）
+      let chTotalQ = 0;
+      let chCorrectQ = 0;
+      let chAllSubmitted = true;
+      ch.subConcepts.forEach(sc => {
+        if (!state.submittedScoping[sc.id]) chAllSubmitted = false;
+        sc.quiz.forEach((q, idx) => {
+          chTotalQ++;
+          if (state.submittedScoping[sc.id] && state.userAnswers[`${sc.id}_${idx}`] === q.answer) {
+            chCorrectQ++;
+          }
+        });
+      });
+
+      // 決定畫面要顯示的題目（支援僅看錯題篩選）
+      const displayedQuestions = scopedQuestions.filter(q => {
+        if (state.onlyWrongFilter && wrongItems.length > 0) {
+          return q.isWrong;
+        }
+        return true;
+      });
+
+      const currentScopeTitle = isAllMode
+        ? `${ch.badge} 全部子概念總測驗`
+        : targetSubConcepts[0].title;
+
+      return `
+        <div class="space-y-6">
+          <!-- 第三層：子概念膠囊導覽列 -->
+          <div class="bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-teal-50/80 p-4 rounded-2xl border border-indigo-100 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                第三層：選擇子概念分節練習（或全章總測驗）
+              </span>
+              <span class="text-xs text-slate-500">可逐節精熟各子概念，提交後立即啟動錯題診斷</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="子概念選單">
+              ${ch.subConcepts.map(sc => {
+                const active = state.activeSubConceptId === sc.id;
+                const scSub = !!state.submittedScoping[sc.id];
+                let scCorrect = 0;
+                sc.quiz.forEach((q, idx) => {
+                  if (scSub && state.userAnswers[`${sc.id}_${idx}`] === q.answer) scCorrect++;
+                });
+
+                let statusChip = `<span class="text-[11px] px-1.5 py-0.5 rounded-md ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${sc.quiz.length}題</span>`;
+                if (scSub) {
+                  const perfect = scCorrect === sc.quiz.length;
+                  statusChip = `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded-md ${
+                    perfect
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-rose-100 text-rose-800'
+                  }">${perfect ? '✅ ' : '⚠️ '}${scCorrect}/${sc.quiz.length}</span>`;
+                }
+
+                return `
+                  <button
+                    onclick="selectSubConcept('${sc.id}')"
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer flex items-center gap-2 ${
+                      active
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-500/25'
+                        : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200 hover:border-indigo-300'
+                    }"
+                  >
+                    <span>${sc.title}</span>
+                    ${statusChip}
+                  </button>
+                `;
+              }).join('')}
+
+              <!-- 全部子概念總測驗按鈕 -->
+              <button
+                onclick="selectSubConcept('ALL')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer flex items-center gap-2 ${
+                  isAllMode
+                    ? 'bg-ocean-800 text-white border-ocean-800 shadow-sm ring-2 ring-ocean-700/25'
+                    : 'bg-slate-800/5 hover:bg-ocean-50 text-ocean-900 border-ocean-300'
+                }"
+              >
+                <span>🎯 全部子概念總測驗</span>
+                <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-md ${
+                  chAllSubmitted
+                    ? (chCorrectQ === chTotalQ ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800')
+                    : (isAllMode ? 'bg-white/20 text-white' : 'bg-ocean-100 text-ocean-800')
+                }">${chAllSubmitted ? `${chCorrectQ}/${chTotalQ}` : `共 ${chTotalQ} 題`}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 當前子概念測驗控制與成績列 -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">${ch.badge}</span>
+                <h3 class="text-base sm:text-lg font-black text-slate-900">${currentScopeTitle}（共 ${scopedQuestions.length} 題）</h3>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">
+                ${allScopedSubmitted
+                  ? `已完成批改！本區得分：<strong class="text-ocean-700 text-sm">${score} 分</strong>（答對 ${correctCount} / ${scopedQuestions.length} 題）`
+                  : '請點選每題最適當的答案，完成後點擊「提交批改」檢視解析與錯題診斷'}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              ${wrongItems.length > 0 ? `
+                <button onclick="toggleOnlyWrong()" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                  state.onlyWrongFilter
+                    ? 'bg-rose-600 text-white border-rose-600'
+                    : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50'
+                }">
+                  ${state.onlyWrongFilter ? '顯示本區全部題目' : `僅看錯題 (${wrongItems.length})`}
+                </button>
+              ` : ''}
+
+              ${submittedCount > 0 ? `
+                <button onclick="resetScopedQuiz()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer">
+                  🔄 重置本區測驗
+                </button>
+              ` : ''}
+
+              ${!allScopedSubmitted ? `
+                <button onclick="submitScopedQuiz()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white shadow-sm transition cursor-pointer">
+                  ✅ 提交批改
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- 🩺 錯題診斷室（只要本區有已批改的錯題即自動展開） -->
+          ${wrongItems.length > 0 ? `
+            <div class="rounded-2xl border-2 border-rose-300 bg-gradient-to-b from-rose-50/90 to-rose-50/40 p-5 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rose-200/80 pb-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl shadow-sm shrink-0">🩺</span>
+                  <div>
+                    <h4 class="text-base sm:text-lg font-black text-rose-950">錯題診斷室（本區共 ${wrongItems.length} 題待補強）</h4>
+                    <p class="text-xs text-rose-700 font-medium">系統已自動定位迷思盲點，請先看「⚡ 一句話破題」，再閱讀「📖 詳細觀念推導」</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3.5">
+                ${wrongItems.map((w, wIdx) => `
+                  <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">
+                        📍 ${ch.badge} ＞ ${w.scTitle}（第 ${w.qIndex + 1} 題）
+                      </span>
+                      <span class="text-xs font-bold text-rose-600">診斷案例 #${wIdx + 1}</span>
+                    </div>
+
+                    <p class="font-bold text-sm sm:text-base text-slate-900 leading-relaxed">${w.q}</p>
+
+                    <div class="flex flex-wrap gap-2 text-xs">
+                      <span class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-900 font-bold border border-rose-200">
+                        ❌ 你的選擇：(${optionLabels[w.chosen]}) ${w.options[w.chosen]}
+                      </span>
+                      <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold border border-emerald-200">
+                        ✅ 正確答案：(${optionLabels[w.answer]}) ${w.options[w.answer]}
+                      </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-950 font-bold leading-relaxed">
+                      ⚡ 簡化說明（一句話破題）：${w.simple}
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <strong class="text-ocean-900">📖 詳細解析（觀念推導）：</strong>${w.detail}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- 全部全對的鼓勵橫幅 -->
+          ${allScopedSubmitted && wrongItems.length === 0 ? `
+            <div class="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 flex items-center justify-between flex-wrap gap-3 text-emerald-900">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">🎉</span>
+                <div>
+                  <h4 class="font-bold text-base">太棒了！「${currentScopeTitle}」全數答對！</h4>
+                  <p class="text-xs text-emerald-700">你已完全精熟此子概念的核心原理，歡迎切換下一個子概念繼續挑戰！</p>
+                </div>
+              </div>
+              ${!isAllMode ? `
+                <button onclick="goNextSubConcept()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                  挑戰下一個子概念 →
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <!-- 題目作答區 -->
+          <div class="space-y-4">
+            ${displayedQuestions.map((item, displayIdx) => {
+              return `
+                <div class="p-5 rounded-2xl border transition ${
+                  item.isCorrect ? 'border-emerald-300 bg-emerald-50/20' :
+                  item.isWrong ? 'border-rose-300 bg-rose-50/20' :
+                  'border-slate-200 bg-white'
+                }">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="flex items-start gap-2.5">
+                      <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold shrink-0 mt-0.5 ${
+                        item.isCorrect ? 'bg-emerald-600 text-white' :
+                        item.isWrong ? 'bg-rose-600 text-white' :
+                        'bg-ocean-100 text-ocean-800'
+                      }">Q${displayIdx + 1}</span>
+                      <p class="text-base font-bold text-slate-900 leading-relaxed">${item.q}</p>
+                    </div>
+                    ${isAllMode ? `
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 shrink-0 hidden sm:inline-block">
+                        ${item.scTitle}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${item.options.map((opt, optIdx) => {
+                      let btnStyle = "border-slate-200 bg-slate-50/70 hover:bg-ocean-50 hover:border-ocean-300 text-slate-800";
+                      let statusIcon = "";
+
+                      if (!item.isSubmitted) {
+                        if (item.chosen === optIdx) {
+                          btnStyle = "border-ocean-600 bg-ocean-600 text-white font-semibold shadow-sm";
+                        }
+                      } else {
+                        if (optIdx === item.answer) {
+                          btnStyle = "border-emerald-600 bg-emerald-100 text-emerald-950 font-bold";
+                          statusIcon = "✅";
+                        } else if (item.chosen === optIdx && optIdx !== item.answer) {
+                          btnStyle = "border-rose-500 bg-rose-100 text-rose-950 font-bold";
+                          statusIcon = "❌";
+                        } else {
+                          btnStyle = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+                        }
+                      }
+
+                      return `
+                        <button
+                          ${item.isSubmitted ? 'disabled' : ''}
+                          onclick="chooseOption('${item.scId}', ${item.qIndex}, ${optIdx})"
+                          class="p-3 rounded-xl border text-left text-sm transition flex items-center justify-between gap-2 ${item.isSubmitted ? 'cursor-default' : 'cursor-pointer'} ${btnStyle}"
+                        >
+                          <div class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${
+                              !item.isSubmitted && item.chosen === optIdx ? 'border-white/50 bg-white/20 text-white' : 'border-current/30'
+                            }">${optionLabels[optIdx]}</span>
+                            <span>${opt}</span>
+                          </div>
+                          ${statusIcon ? `<span>${statusIcon}</span>` : ''}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${item.isSubmitted ? `
+                    <div class="mt-4 pt-3.5 border-t border-slate-200/80 space-y-2 text-sm">
+                      ${item.isWrong ? `
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs sm:text-sm">
+                          ⚡ 簡化說明：${item.simple}
+                        </div>
+                      ` : ''}
+                      <div class="text-slate-700 leading-relaxed text-xs sm:text-sm">
+                        <span class="font-bold text-ocean-800">📖 詳細解析：</span>${item.detail}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 互動操作事件處理
+    // =========================================================================
+    function selectChapter(chapterId) {
+      state.activeChapterId = chapterId;
+      const ch = CURRICULUM_DATA.find(c => c.id === chapterId);
+      state.activeSubConceptId = ch.subConcepts[0].id;
+      state.onlyWrongFilter = false;
+      saveState();
+      renderAll();
+    }
+
+    function selectSubTab(tabId) {
+      state.activeSubTab = tabId;
+      saveState();
+      renderSubTabNav();
+      renderContentArea();
+    }
+
+    function selectSubConcept(scId) {
+      state.activeSubConceptId = scId;
+      state.onlyWrongFilter = false;
+      saveState();
+      renderContentArea();
+    }
+
+    function goNextSubConcept() {
+      const ch = CURRICULUM_DATA.find(c => c.id === state.activeChapterId);
+      const curIdx = ch.subConcepts.findIndex(sc => sc.id === state.activeSubConceptId);
+      if (curIdx >= 0 && curIdx < ch.subConcepts.length - 1) {
+        selectSubConcept(ch.subConcepts[curIdx + 1].id);
+      } else {
+        selectSubConcept("ALL");
+      }
+    }
+
+    function chooseOption(scId, qIdx, optIdx) {
+      if (state.submittedScoping[scId]) return;
+      state.userAnswers[`${scId}_${qIdx}`] = optIdx;
+      saveState();
+      renderContentArea();
+    }
+
+    function submitScopedQuiz() {
+      const ch = CURRICULUM_DATA.find(c => c.id === state.activeChapterId);
+      const isAllMode = state.activeSubConceptId === "ALL";
+      const targetSubConcepts = isAllMode
+        ? ch.subConcepts
+        : ch.subConcepts.filter(sc => sc.id === state.activeSubConceptId);
+
+      // 檢查未批改的子概念中是否有未作答題目
+      let unansweredCount = 0;
+      targetSubConcepts.forEach(sc => {
+        if (!state.submittedScoping[sc.id]) {
+          sc.quiz.forEach((_, idx) => {
+            if (state.userAnswers[`${sc.id}_${idx}`] === undefined) {
+              unansweredCount++;
+            }
+          });
+        }
+      });
+
+      if (unansweredCount > 0) {
+        showToast(`還有 ${unansweredCount} 題尚未作答喔！請完成後再提交。`, "⚠️");
+        return;
+      }
+
+      targetSubConcepts.forEach(sc => {
+        state.submittedScoping[sc.id] = true;
+      });
+      state.onlyWrongFilter = false;
+      saveState();
+      renderAll();
+      showToast("批改完成！若有錯題已自動開啟「錯題診斷室」。", "✅");
+    }
+
+    function resetScopedQuiz() {
+      const ch = CURRICULUM_DATA.find(c => c.id === state.activeChapterId);
+      const isAllMode = state.activeSubConceptId === "ALL";
+      const targetSubConcepts = isAllMode
+        ? ch.subConcepts
+        : ch.subConcepts.filter(sc => sc.id === state.activeSubConceptId);
+
+      targetSubConcepts.forEach(sc => {
+        sc.quiz.forEach((_, idx) => {
+          delete state.userAnswers[`${sc.id}_${idx}`];
+        });
+        delete state.submittedScoping[sc.id];
+      });
+      state.onlyWrongFilter = false;
+      saveState();
+      renderAll();
+      showToast("已重置本區測驗，請重新作答！", "🔄");
+    }
+
+    function toggleOnlyWrong() {
+      state.onlyWrongFilter = !state.onlyWrongFilter;
+      renderContentArea();
+    }
+
+    // =========================================================================
+    // 全局錯題本 Modal 控制（依章節與子概念分類）
+    // =========================================================================
+    function openWrongNotebookModal() {
+      const { wrongList } = getStats();
+      const body = document.getElementById("wrong-modal-body");
+      const optionLabels = ["A", "B", "C", "D"];
+
+      if (wrongList.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="text-5xl mb-3">🌟</div>
+            <h4 class="text-lg font-bold text-slate-800">目前沒有任何錯題紀錄！</h4>
+            <p class="text-sm text-slate-500 mt-1">請前往各章節的「概念檢核題」選擇子概念進行練習，答錯的題目會自動收錄至此並提供專屬診斷。</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = wrongList.map((w, index) => `
+          <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold">錯題 #${index + 1}</span>
+                <span class="text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200">
+                  ${w.chapterBadge} ${w.chapterTitle} ＞ ${w.subConceptTitle}（第 ${w.qIndex + 1} 題）
+                </span>
+              </div>
+              <button onclick="retrySubConceptWrong('${w.chapterId}', '${w.subConceptId}')" class="px-3 py-1 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold transition cursor-pointer">
+                🔄 一鍵重練該子概念 →
+              </button>
+            </div>
+            <p class="text-base font-bold text-slate-900 leading-relaxed">${w.question}</p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold">❌ 你的誤選：(${optionLabels[w.chosen]}) ${w.options[w.chosen]}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold">✅ 正確答案：(${optionLabels[w.answer]}) ${w.options[w.answer]}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-sm text-amber-950 font-bold">
+              ⚡ 簡化說明（一句話破題）：${w.simple}
+            </div>
+            <div class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <strong class="text-ocean-900">📖 詳細解析（觀念推導）：</strong>${w.detail}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("wrong-modal").classList.remove("hidden");
+    }
+
+    function closeWrongNotebookModal() {
+      document.getElementById("wrong-modal").classList.add("hidden");
+    }
+
+    function retrySubConceptWrong(chapterId, scId) {
+      closeWrongNotebookModal();
+      const ch = CURRICULUM_DATA.find(c => c.id === chapterId);
+      const sc = ch.subConcepts.find(s => s.id === scId);
+      if (sc) {
+        sc.quiz.forEach((_, idx) => {
+          delete state.userAnswers[`${sc.id}_${idx}`];
+        });
+        delete state.submittedScoping[sc.id];
+      }
+      state.activeChapterId = chapterId;
+      state.activeSubTab = "quiz";
+      state.activeSubConceptId = scId;
+      state.onlyWrongFilter = false;
+      saveState();
+      renderAll();
+      showToast(`已重置「${sc.title}」，請重新挑戰！`, "🎯");
+    }
+
+    document.getElementById("wrong-modal").addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeWrongNotebookModal();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
